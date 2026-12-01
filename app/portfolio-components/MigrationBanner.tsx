@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react'
 import { BentoCard, BentoGrid } from '@/components/ui/bento-grid'
 import Button from '@/components/ui/button'
 import CatSprite, { type CatSpritePose } from './CatSprite'
-import { SITE_URL, UI_LIBRARY_URL } from './site'
+import { SITE_URL } from './site'
 import styles from './MigrationBanner.module.css'
+
+const UI_LIBRARY_URL = 'https://ui.istmx.xyz'
 
 const positions = [
   'col-span-12 row-start-1 min-h-72 lg:col-start-1 lg:col-span-7 lg:row-span-2 lg:min-h-0',

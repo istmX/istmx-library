@@ -1,0 +1,46 @@
+.viewport {
+  width: 100vw;
+  min-height: 100dvh;
+  margin-inline-start: calc((100% - 100vw) / 2);
+  overflow: auto;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.layout {
+  display: flex;
+  width: min(100% - 2rem, 70rem);
+  min-height: 100dvh;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+}
+
+.topline, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.72rem; }
+.topline > span:first-child { color: var(--foreground); font-weight: 750; letter-spacing: 0.04em; }
+.topline s { text-decoration-thickness: 1px; }
+.topline b { color: var(--foreground); }
+.bento { width: 100% !important; max-width: none !important; margin: 0 !important; }
+
+.tile { border: 1px dashed color-mix(in srgb, var(--foreground) 38%, transparent) !important; border-radius: 0 !important; background: transparent !important; padding: 0.3rem !important; }
+.welcomeInner { gap: 0.7rem; }
+.eyebrow { position: relative; z-index: 1; color: var(--muted); font-size: 0.75rem; }
+.cat { position: relative; z-index: 1; display: flex; width: 100%; justify-content: space-between; gap: 0.5rem; padding: 0 !important; color: var(--muted); font-size: 0.65rem !important; text-align: left; white-space: normal !important; }
+.catSprite { width: clamp(4.5rem, 8vw, 6.5rem); aspect-ratio: 1; }
+.cat canvas { image-rendering: pixelated; }
+.cat:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.toolList { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.65rem; color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 0.64rem; }
+.footer a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.footer a:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .layout { width: min(100% - 1.25rem, 36rem); justify-content: flex-start; padding-block: 0.75rem; }
+  .topline, .footer { font-size: 0.64rem; }
+  .tile { padding: 0.2rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat { scroll-behavior: auto; }
+}

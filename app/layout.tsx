@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Geist_Mono, Schibsted_Grotesk, Inter } from 'next/font/google'
 import ScrollToHome from '@/app/portfolio-components/ScrollToHome'
+import PortfolioPreloader from '@/app/portfolio-components/PortfolioPreloader'
 import ThemeInit from '@/app/portfolio-components/ThemeInit'
-import { SITE_URL } from '@/app/portfolio-components/site'
+import { ARYAN_IMAGE, SITE_URL } from '@/app/portfolio-components/site'
 import './globals.css'
 
 const Grotesk = Schibsted_Grotesk({
@@ -42,9 +43,9 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     images: [
       {
-        url: '/hero.png',
-        width: 1536,
-        height: 1536,
+        url: ARYAN_IMAGE,
+        width: 1024,
+        height: 1024,
         alt: 'Portrait of Aryan (istmX)',
       },
     ],
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
     description:
       "I'm Aryan, a full-stack developer and AI engineer working on AI-powered applications, developer tools, and thoughtful software experiences.",
-    images: ['/hero.png'],
+    images: [ARYAN_IMAGE],
   },
   robots: {
     index: true,
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="bg-background text-foreground font-secondary flex min-h-full flex-col overflow-x-clip">
         <ThemeInit />
         <ScrollToHome />
+        <PortfolioPreloader />
         {children}
       </body>
     </html>

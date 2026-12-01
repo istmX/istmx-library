@@ -12,7 +12,7 @@ import GitHubContributions from '@/app/portfolio-components/GitHubContributions'
 import BlogsSection from '@/app/portfolio-components/BlogsSection'
 import ClosingNote from '@/app/portfolio-components/ClosingNote'
 import PortfolioFooter from '@/app/portfolio-components/PortfolioFooter'
-import { SITE_URL } from '@/app/portfolio-components/site'
+import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/app/portfolio-components/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -68,7 +68,7 @@ const homeSchema = {
         value: 'istmX',
       },
       url: SITE_URL,
-      image: `${SITE_URL}/hero.png`,
+      image: ARYAN_IMAGE,
       jobTitle: 'Full-Stack Developer & AI Engineer',
       nationality: {
         '@type': 'Country',
@@ -143,8 +143,8 @@ const homeSchema = {
       '@id': istmxId,
       name: 'ISTMX',
       description:
-        'ISTMX is an open-source developer ecosystem created by Aryan (istmX). Its products include ISTMX Skills, the ISTMX UI CLI tool, and the istmx-library web component catalog.',
-      url: `${SITE_URL}/library`,
+        'ISTMX is an open-source developer ecosystem created by Aryan (istmX). Its products include ISTMX Skills, the ISTMX UI component library at ui.istmx.xyz (components, blocks, pages, interactions, shaders and AI UI installable via the @istmx/ui CLI, shadcn CLI or the ISTMX MCP server), and the istmx-library portfolio.',
+      url: UI_LIBRARY_URL,
       author: { '@id': personId },
       creator: { '@id': personId },
       isPartOf: { '@id': websiteId },
@@ -164,20 +164,20 @@ const homeSchema = {
           '@type': 'SoftwareApplication',
           name: 'ISTMX UI',
           description:
-            'A source-first CLI developer tool that installs editable UI components into React and Tailwind CSS projects.',
+            'A source-first UI library and CLI developer tool. Editable React components, blocks, page templates, interactions and shaders for Next.js, React and TanStack — installable via @istmx/ui, the shadcn CLI, or the ISTMX MCP server for AI agents.',
           applicationCategory: 'DeveloperApplication',
           url: 'https://www.npmjs.com/package/@istmx/ui',
           codeRepository: 'https://github.com/istmX/istmx-library',
-          documentation: `${SITE_URL}/library`,
+          documentation: UI_LIBRARY_URL,
           author: { '@id': personId },
           creator: { '@id': personId },
         },
         {
           '@type': 'CollectionPage',
-          name: 'istmx-library (ISTMX Component Library)',
+          name: 'IstmX UI (ui.istmx.xyz)',
           description:
-            'The official web documentation, live interactive previews, and copyable source code for all ISTMX components, maintained by Aryan (istmX).',
-          url: `${SITE_URL}/library`,
+            'The official web home of the ISTMX UI library: live interactive previews, documentation, installation instructions, and copyable source for all ISTMX components, blocks, page templates, interactions and shaders, maintained by Aryan (istmX).',
+          url: UI_LIBRARY_URL,
           codeRepository: 'https://github.com/istmX/istmx-library',
           author: { '@id': personId },
           creator: { '@id': personId },

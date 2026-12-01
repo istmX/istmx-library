@@ -1,7 +1,6 @@
 'use client'
 
 import { IconMessageCircle } from '@tabler/icons-react'
-import Image from 'next/image'
 import { AiChatBlock } from '@/components/ai-chat'
 import type { ChatRequest, ChatResponse, ChatStreamChunk, ChatThread } from '@/components/ai-chat'
 
@@ -62,8 +61,8 @@ export default function AiChatBlockDemo({ fullBleed = false }: { fullBleed?: boo
       assistantName="ISTMX AI"
       userName="Aryan"
       userAvatar={(
-        <span className="relative size-full overflow-hidden rounded-full">
-          <Image src="/hero.png" alt="" fill sizes="32px" className="object-cover" />
+        <span className="bg-sky-500/15 text-sky-300 flex size-full items-center justify-center rounded-full text-xs font-semibold">
+          A
         </span>
       )}
       accentColor="#0369a1"

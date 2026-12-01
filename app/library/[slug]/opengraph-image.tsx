@@ -81,7 +81,7 @@ export default async function OpenGraphImage({
         }}
       >
         <span>Editable React source · Previews · API reference</span>
-        <span>aryanxai.vercel.app</span>
+        <span>istmx.xyz</span>
       </div>
     </div>,
     size,

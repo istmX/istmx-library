@@ -3,7 +3,7 @@ import Contanier from '@/app/portfolio-components/Contanier'
 import Navbar from '@/app/portfolio-components/Navbar'
 import BlogPostCard from '@/app/portfolio-components/BlogPostCard'
 import { BLOG_POSTS } from './blogData'
-import { SITE_URL } from '@/app/portfolio-components/site'
+import { ARYAN_IMAGE, SITE_URL } from '@/app/portfolio-components/site'
 
 export const metadata: Metadata = {
   title: 'Writing & Technical Notes',
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
       'Practical notes on AI agents, Python, FastAPI, backend systems, and product development.',
     siteName: 'Aryan (istmX) — Portfolio',
     locale: 'en_IN',
-    images: ['/hero.png'],
+    images: [ARYAN_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Writing on AI and Software Engineering | Aryan (istmX)',
     description:
       'Practical notes on AI agents, Python, FastAPI, backend systems, and product development.',
-    images: ['/hero.png'],
+    images: [ARYAN_IMAGE],
   },
 }
 

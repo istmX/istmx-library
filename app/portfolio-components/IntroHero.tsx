@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import SlashAvatar from './SlashAvatar'
 import { AnimatedText } from '@/components/ui/animated-text'
 import IndiaClock from './IndiaClock'
 import InteractiveDotField from './InteractiveDotField'
@@ -52,16 +52,13 @@ export default function IntroHero() {
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-            <div className="bg-surface ring-border/70 relative size-20 shrink-0 overflow-hidden rounded-xl shadow-lg ring-1 shadow-neutral-950/20 sm:size-24">
-              <Image
-                src="/hero.png"
-                alt="Portrait of Aryan (istmX)"
-                fill
-                sizes="(max-width: 640px) 80px, 96px"
-                className="object-cover"
-                priority
-              />
-            </div>
+            <SlashAvatar
+              className="bg-surface ring-border/70 relative size-20 shrink-0 rounded-xl shadow-lg ring-1 shadow-neutral-950/20 sm:size-24"
+              src="https://ui.istmx.xyz/assets/devs/aryan.jpg"
+              alt="Portrait of Aryan (istmX)"
+              sizes="(max-width: 640px) 80px, 96px"
+              priority
+            />
 
             <div className="min-w-0">
               <h1

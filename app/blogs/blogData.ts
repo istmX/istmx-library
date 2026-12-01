@@ -16,60 +16,75 @@ export type BlogPost = {
   sections: BlogSection[]
 }
 
-const EXTRA_POST_COVERS = [
-  [
-    'photo-1558494949-ef010cbdcc31',
-    'A softly lit row of servers in a data center',
+const unsplashImage = (id: string) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=entropy&w=1600&q=85`
+
+const EXTRA_POST_COVERS: Record<string, readonly [string, string]> = {
+  'designing-fastapi-services-for-ai-products': [
+    'photo-1752742111841-f490c48aa668',
+    'A blue-lit data center representing the infrastructure behind an API',
   ],
-  [
-    'photo-1515879218367-8466d910aaa4',
-    'Source code displayed on a developer laptop',
+  'python-type-hints-for-api-teams': [
+    'photo-1753613648242-6b6c5b88e4d1',
+    'A developer coding and reviewing data on a laptop',
   ],
-  [
+  'background-jobs-for-ai-tasks': [
     'photo-1485827404703-89b55fcc595e',
-    'A small robot representing an automated background task',
+    'A small robot representing automated background work',
   ],
-  [
-    'photo-1677442136019-21780ecad995',
-    'Abstract artificial intelligence network visualization',
+  'rag-is-a-data-pipeline': [
+    'photo-1741958193874-6ef299f6b053',
+    'An isometric illustration of data storage and file processing',
   ],
-  ['photo-1551288049-bebda4e38f71', 'Analytics charts on a computer screen'],
-  [
-    'photo-1518770660439-4636190af475',
-    'A close-up of a computer circuit board',
+  'evaluate-agents-by-outcomes': [
+    'photo-1784729553968-07da5d7b7c99',
+    'A laptop displaying analytics charts and performance metrics',
   ],
-  [
+  'tool-schemas-as-interfaces': [
     'photo-1555949963-ff9fe0c870eb',
-    'A developer workstation showing code and security tooling',
+    'A developer workstation with code and software tools',
   ],
-  ['photo-1559028012-481c04fa702d', 'A modern product design workspace'],
-  ['photo-1512941937669-90a1b58e7e9', 'A smartphone displaying a mobile app'],
-  ['photo-1511707171634-5f897ff02aa9', 'A smartphone held in one hand'],
-  [
+  'prompt-injection-boundaries': [
     'photo-1563013544-824ae1b704d3',
-    'A secure digital payment and account interface',
+    'A secure online account interface representing digital security',
   ],
-  [
+  'useful-ai-error-states': [
+    'photo-1659479749989-8f6b3387dff9',
+    'A website interface on a laptop, representing product experience design',
+  ],
+  'mobile-ai-long-running-work': [
+    'photo-1726066012801-14d892021339',
+    'A person using a smartphone app interface',
+  ],
+  'expo-and-web-backend': [
+    'photo-1757165792338-b4e8a88ae1c7',
+    'A phone displaying code beside a mobile development workflow',
+  ],
+  'authentication-vs-authorization': [
+    'photo-1518770660439-4636190af475',
+    'A close-up of a circuit board representing secure system architecture',
+  ],
+  'recoverable-agent-task-data': [
     'photo-1544383835-bda2bc66a55d',
-    'A database server and storage infrastructure',
+    'Database infrastructure for persistent task state',
   ],
-  [
-    'photo-1555066931-4365d14bab8c',
-    'A code editor open on a developer display',
+  'typescript-api-contracts': [
+    'photo-1515879218367-8466d910aaa4',
+    'A developer laptop displaying source code',
   ],
-  [
-    'photo-1516321318423-f06f85e504b3',
-    'A person using a phone while working at a laptop',
+  'streaming-ai-responses': [
+    'photo-1677442136019-21780ecad995',
+    'An abstract artificial intelligence visualization',
   ],
-  [
-    'photo-1451187580459-43490279c0fa',
-    'A global data network viewed from space',
+  'agent-workflow-observability': [
+    'photo-1551288049-bebda4e38f71',
+    'A dashboard of charts used to monitor system activity',
   ],
-  [
-    'photo-1531482615713-2afd69097998',
-    'A team working together at a shared desk',
+  'accessible-ai-interfaces': [
+    'photo-1587355760421-b9de3226a046',
+    'A designer working through interface wireframes and user experience',
   ],
-] as const
+}
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -79,9 +94,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'A useful agent needs more than a good answer. It needs a plan, tools, a place to work, and a way to know what happened next.',
     category: 'AI & agent systems',
     readTime: '5 min read',
-    image:
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'A small robot representing software agents that perform tasks',
+    image: unsplashImage('photo-1694903089438-bf28d4697d9a'),
+    imageAlt: 'Human and AI hands reaching toward a shared digital network',
     featuredOnHome: true,
     sections: [
       {
@@ -121,9 +135,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Notes from building ISTMX Skills: making practical software workflows reusable across coding agents without tying them to one stack.',
     category: 'Developer tools',
     readTime: '4 min read',
-    image:
-      'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'Source code on a developer’s laptop screen',
+    image: unsplashImage('photo-1778146476147-5f8d4bd03c79'),
+    imageAlt: 'Laptop and phone on a desk with coding software open',
     featuredOnHome: true,
     sections: [
       {
@@ -163,9 +176,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'A browser, terminal, files, and applications give an agent a place to act. Treating that environment as its own layer makes the system easier to extend.',
     category: 'AI & agent systems',
     readTime: '4 min read',
-    image:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'A close-up view of a computer screen with lines of code',
+    image: unsplashImage('photo-1754039984985-ef607d80113a'),
+    imageAlt: 'Code displayed across computer screens in a developer workspace',
     sections: [
       {
         heading: 'Tools need somewhere to work',
@@ -197,10 +209,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Keep task state structured, retrieve relevant context when needed, and let an agent find the right memory without stuffing every document into every request.',
     category: 'AI & agent systems',
     readTime: '4 min read',
-    image:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85',
-    imageAlt:
-      'A digital network visualization representing searchable knowledge',
+    image: unsplashImage('photo-1451187580459-43490279c0fa'),
+    imageAlt: 'A global network view representing connected agent memory',
     sections: [
       {
         heading: 'More context is not always better',
@@ -232,9 +242,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'A multi-agent system works best when specialist roles serve one clear goal and a main agent stays accountable for bringing the result together.',
     category: 'AI & agent systems',
     readTime: '4 min read',
-    image:
-      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'A small team collaborating around a table',
+    image: unsplashImage('photo-1758691737124-05c5bffe46f0'),
+    imageAlt: 'A diverse team collaborating around a laptop',
     sections: [
       {
         heading: 'Specialization should solve a real problem',
@@ -266,9 +275,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Noiseless explores a simple idea: monitor a topic on the schedule you choose, prepare a useful digest, and deliver it where you already work.',
     category: 'Product notes',
     readTime: '3 min read',
-    image:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'People reviewing research and ideas together at a table',
+    image: unsplashImage('photo-1762341116197-fb94a4f37173'),
+    imageAlt: 'A researcher reading papers while working at a laptop',
     sections: [
       {
         heading: 'Move beyond one-off searches',
@@ -300,9 +308,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'CodeCat uses a multi-provider fallback approach so a temporary issue with one AI provider does not have to stop a code review.',
     category: 'Product notes',
     readTime: '3 min read',
-    image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=85',
-    imageAlt: 'A close view of a code editor on a computer display',
+    image: unsplashImage('photo-1555066931-4365d14bab8c'),
+    imageAlt: 'A code editor open on a developer display',
     sections: [
       {
         heading: 'A review depends on more than the prompt',
@@ -334,8 +341,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'An AI feature lives inside a whole product. Web and mobile interfaces, backend services, and persistent state all shape how people use it.',
     category: 'Building products',
     readTime: '4 min read',
-    image:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&fit=crop&w=1600&q=85',
+    image: unsplashImage('photo-1512941937669-90a1b58e7e9'),
     imageAlt: 'A smartphone displaying a mobile app interface',
     featuredOnHome: true,
     sections: [
@@ -510,20 +516,24 @@ export const BLOG_POSTS: BlogPost[] = [
         'Let people stop work, review sources, and approve consequential actions. Accessible interfaces make choices understandable.',
       ],
     ] as const
-  ).map(([slug, title, category, excerpt, first, second, third], index) => ({
-    slug,
-    title,
-    category,
-    excerpt,
-    readTime: '3 min read',
-    image: `https://images.unsplash.com/${(EXTRA_POST_COVERS[index] ?? EXTRA_POST_COVERS[0])[0]}?auto=format&fit=crop&w=1600&q=85`,
-    imageAlt: (EXTRA_POST_COVERS[index] ?? EXTRA_POST_COVERS[0])[1],
-    sections: [
-      { heading: 'Start with a clear boundary', paragraphs: [first] },
-      { heading: 'Handle failure deliberately', paragraphs: [second] },
-      { heading: 'Make the result understandable', paragraphs: [third] },
-    ],
-  })),
+  ).map(([slug, title, category, excerpt, first, second, third]) => {
+    const [cover, imageAlt] = EXTRA_POST_COVERS[slug]
+
+    return {
+      slug,
+      title,
+      category,
+      excerpt,
+      readTime: '3 min read',
+      image: unsplashImage(cover),
+      imageAlt,
+      sections: [
+        { heading: 'Start with a clear boundary', paragraphs: [first] },
+        { heading: 'Handle failure deliberately', paragraphs: [second] },
+        { heading: 'Make the result understandable', paragraphs: [third] },
+      ],
+    }
+  }),
 ]
 
 export function getBlogPost(slug: string) {

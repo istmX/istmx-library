@@ -14,6 +14,7 @@ import {
   IconWorld,
 } from '@tabler/icons-react'
 import { COMPONENT_SEARCH_ITEMS } from './library/component-search-data'
+import { UI_LIBRARY_URL } from './site'
 
 export const COMPONENT_ICONS = {
   button: IconHandClick,
@@ -51,12 +52,21 @@ export default function ComponentsSpotlight() {
             </sup>
           </h2>
           <p className="text-muted mt-1 text-xs leading-5">
-            Source-first React components from the ISTMX library. Copy editable
-            source directly into your project or add via{' '}
+            We moved — the library now lives at{' '}
+            <a
+              href={UI_LIBRARY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-foreground hover:underline font-mono font-medium"
+            >
+              ui.istmx.xyz
+            </a>{' '}
+            with interactions, blocks, animated and basic components. Copy
+            editable source into your project, add via{' '}
             <code className="text-foreground font-mono font-medium">
               @istmx/ui
             </code>{' '}
-            CLI.
+            or shadcn CLI, or let your agent pull them through the ISTMX MCP.
           </p>
         </div>
         <div className="text-muted flex items-center gap-2 pb-1">
@@ -77,7 +87,7 @@ export default function ComponentsSpotlight() {
           return (
             <li key={item.slug} className="border-border/60 border-r border-b">
               <Link
-                href={`/library/${item.slug}`}
+                href={`${UI_LIBRARY_URL}/components?item=${item.slug}`}
                 className="group hover:bg-surface/35 focus-visible:bg-surface/35 focus-visible:outline-foreground flex min-h-16 items-center gap-3 px-3 py-3 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-4"
               >
                 <span className="border-border/60 bg-surface/40 text-muted group-hover:text-foreground inline-flex size-8 shrink-0 items-center justify-center rounded-md border transition-colors">
@@ -94,7 +104,7 @@ export default function ComponentsSpotlight() {
 
       <div className="flex flex-wrap items-center justify-end gap-2 pt-3">
         <Link
-          href="/library"
+          href={`${UI_LIBRARY_URL}/components`}
           className="text-muted hover:text-foreground focus-visible:outline-foreground inline-flex items-center gap-1.5 px-1 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           All components

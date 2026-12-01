@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useState, type FocusEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ARYAN_IMAGE } from './site'
 
 type SocialProfileCardProps = {
   name: string
@@ -90,7 +91,7 @@ export default function SocialProfileCard({
             <div className="flex items-center gap-3">
               <div className="border-border/70 bg-surface relative size-14 shrink-0 overflow-hidden rounded-xl border">
                 <Image
-                  src="/hero.png"
+                  src={ARYAN_IMAGE}
                   alt="Aryan’s profile portrait"
                   fill
                   sizes="56px"

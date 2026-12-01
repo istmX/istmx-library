@@ -1,0 +1,25 @@
+.avatar {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.action {
+  position: absolute;
+  inset: -12%;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decoration {
+  object-fit: contain;
+}

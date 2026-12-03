@@ -3,7 +3,7 @@
 .address b { color:var(--foreground); }
 .page h1 { margin:0; font-family:var(--font-schibsted-grotesk),sans-serif; font-size:clamp(3.4rem,11vw,8rem); font-weight:800; letter-spacing:-.075em; line-height:.92; }
 .page h1 a { color:var(--foreground); text-decoration-thickness:.06em; text-underline-offset:.12em; }
-.visit { margin-top:2rem; border-radius:999px !important; }
+.visit { margin-top:2rem; border-radius:999px !important; border-color:#3073f0 !important; background-color:#3073f0 !important; color:white !important; }
 .cat { width:clamp(5rem,10vw,7rem); aspect-ratio:1; margin-top:2.5rem; padding:0; border:0; background:transparent; cursor:pointer; image-rendering:pixelated; }
 .cat canvas { image-rendering:pixelated; }
 .cat:focus-visible { outline:2px solid var(--foreground); outline-offset:4px; }

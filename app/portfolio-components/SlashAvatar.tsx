@@ -7,6 +7,7 @@ import styles from './SlashAvatar.module.css'
 const DECORATIONS = [
   '/cyber-katana.apng',
   '/hologram-dragon.apng',
+  '/Wraithling_1516559294819074088.apng',
 ] as const
 const LAST_DECORATION_KEY = 'istmx-avatar-decoration'
 const FIVE_HOURS = 5 * 60 * 60 * 1000

@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   IconArrowRight,
-  IconArrowUpRight,
   IconGridDots,
   IconSearch,
   IconX,
@@ -157,7 +156,7 @@ export default function MobileMenuDock({
                       )}
                     >
                       {item.label}
-                      <IconArrowUpRight
+                      <IconArrowRight
                         aria-hidden="true"
                         className="text-muted/60"
                         size={15}

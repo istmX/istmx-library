@@ -1,18 +1,17 @@
-import Navbar from '@/app/portfolio-components/Navbar'
-import Contanier from '@/app/portfolio-components/Contanier'
-import IntroHero from '@/app/portfolio-components/IntroHero'
-import ComponentsSpotlight from '@/app/portfolio-components/ComponentsSpotlight'
-import SocialLinks from '@/app/portfolio-components/SocialLinks'
-import ClickSparks from '@/app/portfolio-components/ClickSparks'
-import ScrollBlur from '@/app/portfolio-components/ScrollBlur'
-import PixelCat from '@/app/portfolio-components/PixelCat'
-import ProjectsSection from '@/app/portfolio-components/ProjectsSection'
-import TechStackSection from '@/app/portfolio-components/TechStackSection'
-import GitHubContributions from '@/app/portfolio-components/GitHubContributions'
-import BlogsSection from '@/app/portfolio-components/BlogsSection'
-import ClosingNote from '@/app/portfolio-components/ClosingNote'
-import PortfolioFooter from '@/app/portfolio-components/PortfolioFooter'
-import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/app/portfolio-components/site'
+import Navbar from '@/components/Navbar'
+import Contanier from '@/components/Contanier'
+import IntroHero from '@/components/IntroHero'
+import ComponentsSpotlight from '@/components/ComponentsSpotlight'
+import SocialLinks from '@/components/SocialLinks'
+import ClickSparks from '@/components/ClickSparks'
+import PixelCat from '@/components/PixelCat'
+import ProjectsSection from '@/components/ProjectsSection'
+import TechStackSection from '@/components/TechStackSection'
+import GitHubContributions from '@/components/GitHubContributions'
+import BlogsSection from '@/components/BlogsSection'
+import ClosingNote from '@/components/ClosingNote'
+import PortfolioFooter from '@/components/PortfolioFooter'
+import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/components/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -195,22 +194,21 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeHomeSchema }}
       />
-      <main id="top" className="min-h-dvh">
+      <main id="top" className="min-h-dvh overflow-x-clip">
         <Contanier>
           <Navbar />
           <IntroHero />
           <SocialLinks />
-          <TechStackSection />
-          <GitHubContributions />
-          <ComponentsSpotlight />
           <ProjectsSection />
           <BlogsSection />
+          <GitHubContributions />
+          <ComponentsSpotlight />
+          <TechStackSection />
           <ClosingNote />
         </Contanier>
       </main>
       <PortfolioFooter />
       <ClickSparks />
-      <ScrollBlur />
       <PixelCat />
     </>
   )

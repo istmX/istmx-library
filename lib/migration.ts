@@ -1,4 +1,4 @@
-import { UI_LIBRARY_URL } from '@/app/portfolio-components/site'
+import { UI_LIBRARY_URL } from '@/components/site'
 
 /**
  * Maps a legacy istmX path to its new home on ui.istmx.xyz.

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import Contanier from '@/app/portfolio-components/Contanier'
-import Navbar from '@/app/portfolio-components/Navbar'
-import BlogPostCard from '@/app/portfolio-components/BlogPostCard'
+import Contanier from '@/components/Contanier'
+import Navbar from '@/components/Navbar'
+import BlogPostCard from '@/components/BlogPostCard'
 import { BLOG_POSTS } from './blogData'
-import { ARYAN_IMAGE, SITE_URL } from '@/app/portfolio-components/site'
+import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Writing & Technical Notes',
@@ -64,30 +64,41 @@ export default function BlogsPage() {
         <Navbar />
         <section
           aria-labelledby="all-blogs-heading"
-          className="px-8 pt-10 pb-16 sm:pt-14 sm:pb-20"
+          className="pt-10 pb-16 sm:pt-14 sm:pb-20"
         >
-          <div className="mb-7 max-w-2xl sm:mb-9">
-            <p className="text-muted text-[10px] font-medium tracking-[0.18em] uppercase">
-              Writing &amp; ideas · {String(BLOG_POSTS.length).padStart(2, '0')}{' '}
-              articles
-            </p>
-            <h1
-              id="all-blogs-heading"
-              className="font-display mt-2 text-3xl font-semibold tracking-tight sm:text-4xl"
-            >
-              Notes from the workbench
-            </h1>
-            <p className="text-muted mt-3 text-sm leading-6 sm:text-base">
+          <div className="border-border mb-8 border-b pb-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <h1
+                id="all-blogs-heading"
+                className="font-display text-foreground text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Writing
+              </h1>
+              <span className="text-muted font-mono text-xs tabular-nums">
+                {String(BLOG_POSTS.length).padStart(2, '0')} articles
+              </span>
+            </div>
+            <p className="text-muted font-secondary mt-2 max-w-[60ch] text-sm italic sm:text-base">
               Field notes on building AI agents that get useful work done, the
               products around them, and the developer tools I make along the
               way.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {BLOG_POSTS.map((post, index) => (
-              <BlogPostCard key={post.slug} post={post} index={index} />
-            ))}
-          </div>
+          <ul>
+            {BLOG_POSTS.map((post, index) => {
+              const prevCategory =
+                index > 0 ? BLOG_POSTS[index - 1].category : null
+              return (
+                <li key={post.slug}>
+                  <BlogPostCard
+                    post={post}
+                    index={index}
+                    showCategory={post.category !== prevCategory}
+                  />
+                </li>
+              )
+            })}
+          </ul>
         </section>
       </Contanier>
     </main>

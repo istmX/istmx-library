@@ -1,12 +1,17 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { IconArrowLeft } from '@tabler/icons-react'
+import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Contanier from '@/app/portfolio-components/Contanier'
-import Navbar from '@/app/portfolio-components/Navbar'
-import { BLOG_POSTS, getBlogPost } from '../blogData'
-import { SITE_URL } from '@/app/portfolio-components/site'
+import {
+  HighlightedParagraph,
+  MarginNote,
+  TitleScribbleUnderline,
+} from '@/components/EditorialMarks'
+import Navbar from '@/components/Navbar'
+import PortfolioFooter from '@/components/PortfolioFooter'
+import ProjectToc from '@/components/ProjectToc'
+import { BLOG_POSTS, formatBlogDate, getBlogPost } from '../blogData'
+import { SITE_URL } from '@/components/site'
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>
@@ -97,120 +102,194 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     '\\u003c',
   )
 
-  return (
-    <main className="min-h-dvh">
-      <Contanier>
-        <Navbar />
-        <article className="px-6 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-20">
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: safeArticleSchema }}
-          />
-          <div className="mx-auto max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="text-muted flex flex-wrap items-center gap-2 text-xs">
-                <li>
-                  <Link
-                    href="/"
-                    className="hover:text-foreground transition-colors"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link
-                    href="/blogs"
-                    className="hover:text-foreground transition-colors"
-                  >
-                    Writing
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-foreground" aria-current="page">
-                  {post.title}
-                </li>
-              </ol>
-            </nav>
+  const slugify = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
 
-            <header className="mx-auto mt-8 mb-7 max-w-2xl sm:mt-10 sm:mb-9">
-              <p className="text-muted text-[10px] font-medium tracking-[0.16em] uppercase">
+  const tocItems = post.sections.map((section) => ({
+    id: slugify(section.heading),
+    label: section.heading,
+  }))
+
+  const currentIndex = BLOG_POSTS.findIndex((p) => p.slug === post.slug)
+  const prevPost =
+    currentIndex >= 0
+      ? BLOG_POSTS[(currentIndex - 1 + BLOG_POSTS.length) % BLOG_POSTS.length]
+      : null
+  const nextPost =
+    currentIndex >= 0
+      ? BLOG_POSTS[(currentIndex + 1) % BLOG_POSTS.length]
+      : null
+
+  return (
+    <main className="min-h-dvh overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeArticleSchema }}
+      />
+      <div className="mx-auto w-full max-w-[700px] px-5 sm:px-8">
+        <Navbar />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-[1040px] justify-center gap-12 px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+        <aside className="hidden w-40 shrink-0 lg:block">
+          <div className="sticky top-12">
+            <Link
+              href="/blogs"
+              className="text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <IconArrowLeft size={13} stroke={1.8} aria-hidden="true" />
+              <span>Writing</span>
+            </Link>
+
+            <ProjectToc items={tocItems} />
+          </div>
+        </aside>
+
+        <article className="w-full min-w-0 max-w-[65ch]">
+          <div className="mb-6 lg:hidden">
+            <Link
+              href="/blogs"
+              className="text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <IconArrowLeft size={14} stroke={1.8} aria-hidden="true" />
+              <span>Back to writing</span>
+            </Link>
+          </div>
+
+          <header className="border-border border-b pb-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
                 {post.category}
               </p>
-              <h1 className="font-display mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-[2.75rem]">
-                {post.title}
-              </h1>
-              <p className="text-muted mt-4 text-base leading-7 sm:text-lg">
-                {post.excerpt}
-              </p>
-              <div className="text-muted mt-5 flex items-center gap-2 text-[11px]">
-                <Link
-                  href="/"
-                  className="text-foreground hover:text-muted font-medium transition-colors"
-                >
-                  Aryan <span className="text-muted">(@istmX)</span>
-                </Link>
-                <span aria-hidden="true">·</span>
-                <span>{post.readTime}</span>
-              </div>
-            </header>
+              <span className="text-muted font-mono text-xs tabular-nums">
+                {post.readTime}
+              </span>
+            </div>
 
-            {post.image && (
-              <figure className="mx-auto mb-9 max-w-3xl">
-                <div className="border-border/50 bg-surface/25 relative aspect-[16/8] overflow-hidden rounded-[18px] border sm:aspect-[16/7]">
-                  <Image
-                    src={post.image}
-                    alt={post.imageAlt ?? ''}
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 768px"
-                    className="object-cover"
-                  />
-                </div>
-              </figure>
-            )}
+            <h1 className="font-display text-foreground relative mt-3 inline-block text-2xl font-semibold tracking-tight sm:text-3xl">
+              <span>{post.title}</span>
+              <TitleScribbleUnderline />
+            </h1>
 
-            <div className="mx-auto max-w-2xl">
-              {post.sections.map((section, index) => (
+            <p className="text-muted font-secondary mt-3 text-sm italic sm:text-base">
+              {post.excerpt}
+            </p>
+
+            <div className="text-muted mt-4 flex items-center gap-2 text-xs">
+              <Link
+                href="/"
+                className="text-foreground hover:text-accent font-medium transition-colors"
+              >
+                Aryan <span className="text-muted">(@istmX)</span>
+              </Link>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.publishedAt} className="font-mono tabular-nums">
+                {formatBlogDate(post.publishedAt, 'full')}
+              </time>
+            </div>
+          </header>
+
+          <div>
+            {post.sections.map((section, index) => {
+              const id = slugify(section.heading)
+              return (
                 <section
                   key={section.heading}
-                  className={index === 0 ? '' : 'mt-8 sm:mt-10'}
+                  id={id}
+                  aria-labelledby={`${id}-heading`}
+                  className={`relative scroll-mt-10 py-7 ${
+                    index === 0 ? '' : 'border-border border-t'
+                  }`}
                 >
-                  <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+                  <h2
+                    id={`${id}-heading`}
+                    className="font-display text-foreground text-base font-semibold tracking-tight sm:text-lg"
+                  >
                     {section.heading}
                   </h2>
-                  {section.paragraphs?.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="text-foreground/80 mt-3 text-sm leading-7 sm:text-base sm:leading-8"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
+                  <div className="relative mt-3 space-y-3.5">
+                    {section.paragraphs?.map((paragraph, pIdx) => (
+                      <HighlightedParagraph
+                        key={paragraph}
+                        text={paragraph}
+                        phrases={pIdx === 0 ? section.highlightPhrases : undefined}
+                      />
+                    ))}
+                    {section.marginNote && (
+                      <MarginNote note={section.marginNote} variant={index} />
+                    )}
+                  </div>
                   {section.points && (
-                    <ul className="text-foreground/80 marker:text-muted mt-4 space-y-2 pl-5 text-sm leading-7 sm:text-base sm:leading-8">
+                    <ul className="mt-4 space-y-2.5">
                       {section.points.map((point) => (
-                        <li key={point} className="list-disc">
-                          {point}
+                        <li
+                          key={point}
+                          className="text-muted flex items-start gap-2.5 text-sm leading-relaxed"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="bg-accent mt-2 size-1.5 shrink-0 rounded-full"
+                          />
+                          <span>{point}</span>
                         </li>
                       ))}
                     </ul>
                   )}
                 </section>
-              ))}
-              <div className="border-border/50 mt-10 border-t pt-5">
-                <Link
-                  href="/blogs"
-                  className="text-muted hover:text-foreground focus-visible:outline-foreground inline-flex items-center gap-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-3"
-                >
-                  <IconArrowLeft size={14} stroke={1.7} aria-hidden="true" />{' '}
-                  Back to all articles
-                </Link>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </article>
-      </Contanier>
+      </div>
+
+      {(prevPost || nextPost) && (
+        <nav
+          aria-label="Adjacent articles"
+          className="mx-auto flex w-full max-w-[700px] items-center justify-between gap-4 px-5 pb-10 text-xs sm:px-8"
+        >
+          {prevPost ? (
+            <Link
+              href={`/blogs/${prevPost.slug}`}
+              aria-label={`Previous article: ${prevPost.title}`}
+              title={prevPost.title}
+              className="group text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <IconArrowLeft
+                size={13}
+                stroke={1.8}
+                aria-hidden="true"
+                className="shrink-0 transition-transform group-hover:-translate-x-0.5"
+              />
+              <span>Previous</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextPost ? (
+            <Link
+              href={`/blogs/${nextPost.slug}`}
+              aria-label={`Next article: ${nextPost.title}`}
+              title={nextPost.title}
+              className="group text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <span>Next</span>
+              <IconArrowRight
+                size={13}
+                stroke={1.8}
+                aria-hidden="true"
+                className="shrink-0 transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
+
+      <PortfolioFooter />
     </main>
   )
 }

@@ -2,65 +2,19 @@
 
 :root {
   color-scheme: light;
-  --background: #f5f5f5; /* neutral-100 */
-  --foreground: #171717; /* neutral-900 */
-  --surface: #e5e5e5; /* neutral-200 */
-  --muted: #525252; /* neutral-600 */
-  --border: #d4d4d4; /* neutral-300 */
-  --button-glow: rgb(23 23 23 / 0.32);
-  --contribution-level-0: #e5e5e5;
-  --contribution-level-1: #d4d4d4;
-  --contribution-level-2: #a3a3a3;
-  --contribution-level-3: #737373;
-  --contribution-level-4: #404040;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #0a0a0a; /* neutral-950 */
-    --foreground: #f5f5f5; /* neutral-100 */
-    --surface: #171717; /* neutral-900 */
-    --muted: #a3a3a3; /* neutral-400 */
-    --border: #262626; /* neutral-800 */
-    --button-glow: rgb(245 245 245 / 0.12);
-    --contribution-level-0: #262626;
-    --contribution-level-1: #404040;
-    --contribution-level-2: #525252;
-    --contribution-level-3: #a3a3a3;
-    --contribution-level-4: #f5f5f5;
-  }
-}
-
-/* Explicit theme values take precedence over the system preference. */
-:root[data-theme='light'] {
-  color-scheme: light;
-  --background: #f5f5f5; /* neutral-100 */
-  --foreground: #171717; /* neutral-900 */
-  --surface: #e5e5e5; /* neutral-200 */
-  --muted: #525252; /* neutral-600 */
-  --border: #d4d4d4; /* neutral-300 */
-  --button-glow: rgb(23 23 23 / 0.32);
-  --contribution-level-0: #e5e5e5;
-  --contribution-level-1: #d4d4d4;
-  --contribution-level-2: #a3a3a3;
-  --contribution-level-3: #737373;
-  --contribution-level-4: #404040;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --background: #0a0a0a; /* neutral-950 */
-  --foreground: #f5f5f5; /* neutral-100 */
-  --surface: #171717; /* neutral-900 */
-  --muted: #a3a3a3; /* neutral-400 */
-  --border: #262626; /* neutral-800 */
-  --button-glow: rgb(245 245 245 / 0.12);
-  --contribution-level-0: #262626;
-  --contribution-level-1: #404040;
-  --contribution-level-2: #525252;
-  --contribution-level-3: #a3a3a3;
-  --contribution-level-4: #f5f5f5;
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface: #f5f5f4;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3073f0;
+  --accent-soft: rgb(48 115 240 / 0.1);
+  --button-glow: rgb(48 115 240 / 0.28);
+  --contribution-level-0: #f1f5f9;
+  --contribution-level-1: #bfd6fc;
+  --contribution-level-2: #7aa8f8;
+  --contribution-level-3: #3073f0;
+  --contribution-level-4: #1d4ed8;
 }
 
 @theme inline {
@@ -69,10 +23,14 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-display: var(--font-schibsted-grotesk);
-  --font-secondary: var(--font-inter);
+  --color-accent: var(--accent);
+  --font-display: var(--font-bricolage-grotesque);
+  --font-sans: var(--font-bricolage-grotesque);
+  --font-secondary: var(--font-newsreader);
+  --font-serif: var(--font-newsreader);
   --font-code: var(--font-geist-mono);
   --font-mono: var(--font-geist-mono);
+  --font-handwriting: var(--font-caveat);
 }
 
 .mobile-nav-panel::before {
@@ -85,8 +43,8 @@
   background: conic-gradient(
     from var(--menu-edge-angle, 0deg),
     transparent 0deg,
-    rgb(125 211 252 / 0.65) 65deg,
-    rgb(196 181 253 / 0.35) 125deg,
+    rgb(48 115 240 / 0.55) 65deg,
+    rgb(48 115 240 / 0.22) 125deg,
     transparent 190deg,
     transparent 360deg
   );

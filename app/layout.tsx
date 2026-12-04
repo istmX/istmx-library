@@ -1,23 +1,34 @@
 import type { Metadata } from 'next'
-import { Geist_Mono, Schibsted_Grotesk, Inter } from 'next/font/google'
-import ScrollToHome from '@/app/portfolio-components/ScrollToHome'
-import PortfolioPreloader from '@/app/portfolio-components/PortfolioPreloader'
-import ThemeInit from '@/app/portfolio-components/ThemeInit'
-import { ARYAN_IMAGE, SITE_URL } from '@/app/portfolio-components/site'
+import {
+  Bricolage_Grotesque,
+  Caveat,
+  Geist_Mono,
+  Newsreader,
+} from 'next/font/google'
+import ScrollToHome from '@/components/ScrollToHome'
+import PortfolioPreloader from '@/components/PortfolioPreloader'
+import ThemeInit from '@/components/ThemeInit'
+import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
 import './globals.css'
 
-const Grotesk = Schibsted_Grotesk({
-  variable: '--font-schibsted-grotesk',
+const Bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage-grotesque',
   subsets: ['latin'],
 })
 
-const InterFont = Inter({
-  variable: '--font-inter',
+const NewsreaderSerif = Newsreader({
+  variable: '--font-newsreader',
   subsets: ['latin'],
+  style: ['normal', 'italic'],
 })
 
 const GeistMonoFont = Geist_Mono({
   variable: '--font-geist-mono',
+  subsets: ['latin'],
+})
+
+const CaveatFont = Caveat({
+  variable: '--font-caveat',
   subsets: ['latin'],
 })
 
@@ -77,10 +88,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${Grotesk.variable} ${InterFont.variable} ${GeistMonoFont.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
+      className={`${Bricolage.variable} ${NewsreaderSerif.variable} ${GeistMonoFont.variable} ${CaveatFont.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
       suppressHydrationWarning
     >
-      <body className="bg-background text-foreground font-secondary flex min-h-full flex-col overflow-x-clip">
+      <body className="bg-background text-foreground font-display flex min-h-full flex-col overflow-x-clip">
         <ThemeInit />
         <ScrollToHome />
         <PortfolioPreloader />

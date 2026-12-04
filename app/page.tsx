@@ -15,24 +15,24 @@ import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/components/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
+  title: 'Aryan | AI Engineer & Full-Stack Developer',
   description:
-    'Aryan is the person behind the developer identity istmX. Full-stack developer and AI engineer building ISTMX Skills, ISTMX UI, Crew, CodeCat, and AI-powered developer tools.',
+    'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
     url: SITE_URL,
-    siteName: 'Aryan (istmX) — Portfolio',
-    title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
+    siteName: 'Aryan',
+    title: 'Aryan | AI Engineer & Full-Stack Developer',
     description:
-      'Aryan is the person behind the developer identity istmX. Full-stack developer and AI engineer building ISTMX Skills, ISTMX UI, Crew, CodeCat, and AI-powered developer tools.',
+      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
     locale: 'en_IN',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
+    title: 'Aryan | AI Engineer & Full-Stack Developer',
     description:
-      'Aryan is the person behind the developer identity istmX. Full-stack developer and AI engineer building ISTMX Skills, ISTMX UI, Crew, CodeCat, and AI-powered developer tools.',
+      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
   },
 }
 
@@ -46,9 +46,8 @@ const homeSchema = {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profile`,
       url: SITE_URL,
-      name: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
-      description:
-        'Official personal profile of Aryan, the person behind the developer identity istmX.',
+      name: 'Aryan | AI Engineer & Full-Stack Developer',
+      description: 'Personal portfolio of Aryan, an Indian AI engineer.',
       mainEntity: { '@id': personId },
       isPartOf: { '@id': websiteId },
     },
@@ -57,10 +56,9 @@ const homeSchema = {
       '@id': personId,
       name: 'Aryan',
       givenName: 'Aryan',
-      additionalName: 'istmX',
-      alternateName: ['istmX', 'Aryan istmX', 'istmx'],
+      alternateName: ['istmX'],
       disambiguatingDescription:
-        'Aryan (known online as istmX) is an Indian full-stack developer and AI engineer. He is the author and creator of the open-source ISTMX developer ecosystem (ISTMX Skills, ISTMX UI, istmx-library) and autonomous AI platforms including Crew and CodeCat. Distinct from any other individual named Aryan.',
+        'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
       identifier: {
         '@type': 'PropertyValue',
         name: 'Developer handle',
@@ -68,7 +66,7 @@ const homeSchema = {
       },
       url: SITE_URL,
       image: ARYAN_IMAGE,
-      jobTitle: 'Full-Stack Developer & AI Engineer',
+      jobTitle: 'AI Engineer & Full-Stack Developer',
       nationality: {
         '@type': 'Country',
         name: 'India',
@@ -78,7 +76,7 @@ const homeSchema = {
         name: 'India',
       },
       description:
-        'Aryan is the person behind the developer identity istmX. He is a full-stack developer and AI engineer building developer tools, autonomous AI agents, and the open-source ISTMX ecosystem (ISTMX Skills, ISTMX UI, and the ISTMX Component Library).',
+        'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
       sameAs: [
         'https://github.com/istmX',
         'https://www.linkedin.com/in/aryan-xf/',
@@ -154,7 +152,7 @@ const homeSchema = {
           description:
             'Reusable skills and structured workflows for AI coding agents.',
           applicationCategory: 'DeveloperApplication',
-          url: 'https://istmx.dpdns.org/',
+          url: 'https://skills.istmx.xyz/',
           codeRepository: 'https://github.com/istmX/skills',
           author: { '@id': personId },
           creator: { '@id': personId },

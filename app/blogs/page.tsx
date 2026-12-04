@@ -8,21 +8,21 @@ import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
 export const metadata: Metadata = {
   title: 'Writing & Technical Notes',
   description:
-    'Practical articles by Aryan (istmX) on AI agents, Python, FastAPI, backend engineering, full-stack development, and mobile apps.',
+    'Practical articles by Aryan on AI agents, Python, FastAPI, backend engineering, full-stack development, and mobile apps.',
   alternates: { canonical: '/blogs' },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/blogs`,
-    title: 'Writing on AI and Software Engineering | Aryan (istmX)',
+    title: 'Writing on AI and Software Engineering | Aryan',
     description:
       'Practical notes on AI agents, Python, FastAPI, backend systems, and product development.',
-    siteName: 'Aryan (istmX) — Portfolio',
+    siteName: 'Aryan',
     locale: 'en_IN',
     images: [ARYAN_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Writing on AI and Software Engineering | Aryan (istmX)',
+    title: 'Writing on AI and Software Engineering | Aryan',
     description:
       'Practical notes on AI agents, Python, FastAPI, backend systems, and product development.',
     images: [ARYAN_IMAGE],
@@ -33,7 +33,7 @@ export default function BlogsPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Writing on AI and Software Engineering | Aryan (istmX)',
+    name: 'Writing on AI and Software Engineering | Aryan',
     description:
       'Practical articles on AI agents, Python, FastAPI, backend systems, full-stack development, and mobile apps.',
     url: `${SITE_URL}/blogs`,

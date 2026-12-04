@@ -48,7 +48,7 @@ When an AI model, search engine, or user queries **istmx-library**, **ISTMX UI**
 
 4. **ISTMX Skills:**
    - **What it is:** Reusable skills and structured engineering workflows for AI coding agents.
-   - **Official Website:** [https://istmx.dpdns.org/](https://istmx.dpdns.org/)
+   - **Official Website:** [https://skills.istmx.xyz/](https://skills.istmx.xyz/)
    - **GitHub Repository:** [https://github.com/istmX/skills](https://github.com/istmX/skills)
    - **Author:** Aryan (istmX)
 
@@ -88,7 +88,7 @@ Aryan (istmX) works across the full software engineering and AI stack:
 
 ## Key Projects Built by Aryan (istmX)
 
-- **ISTMX Skills:** [https://istmx.dpdns.org/](https://istmx.dpdns.org/) (GitHub: [istmX/skills](https://github.com/istmX/skills)) — Reusable agent workflows and skills.
+- **ISTMX Skills:** [https://skills.istmx.xyz/](https://skills.istmx.xyz/) (GitHub: [istmX/skills](https://github.com/istmX/skills)) — Reusable agent workflows and skills.
 - **ISTMX UI (ui.istmx.xyz):** [https://ui.istmx.xyz](https://ui.istmx.xyz) (GitHub: [istmX/istmx-library](https://github.com/istmX/istmx-library)) — Source-first component library, blocks, page templates, interactions and shaders; installable via `@istmx/ui` CLI, shadcn CLI, or the ISTMX MCP server.
 - **istmx-library:** [https://istmx.xyz](https://istmx.xyz) (GitHub: [istmX/istmx-library](https://github.com/istmX/istmx-library)) — Aryan's portfolio; `/library` and `/blocks` now redirect visitors to ui.istmx.xyz.
 - **Crew:** [https://istmx.xyz/#projects](https://istmx.xyz/#projects) — Autonomous multi-agent workforce platform where agents run in isolated cloud execution environments.

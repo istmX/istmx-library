@@ -35,37 +35,37 @@ const CaveatFont = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
-    template: '%s | Aryan (istmX)',
+    default: 'Aryan | AI Engineer & Full-Stack Developer',
+    template: '%s | Aryan',
   },
   description:
-    'Aryan is the person behind the developer identity istmX. Full-stack developer and AI engineer building ISTMX Skills, ISTMX UI, Crew, CodeCat, and AI-powered developer tools.',
-  applicationName: 'Aryan (istmX) Portfolio',
+    'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
+  applicationName: 'Aryan',
   authors: [{ name: 'Aryan', url: SITE_URL }],
   creator: 'Aryan',
   category: 'technology',
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    siteName: 'Aryan (istmX) — Portfolio',
-    title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
+    siteName: 'Aryan',
+    title: 'Aryan | AI Engineer & Full-Stack Developer',
     description:
-      'Aryan is the person behind the developer identity istmX. Full-stack developer and AI engineer building ISTMX Skills, ISTMX UI, Crew, CodeCat, and AI-powered developer tools.',
+      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
     locale: 'en_IN',
     images: [
       {
         url: ARYAN_IMAGE,
         width: 1024,
         height: 1024,
-        alt: 'Portrait of Aryan (istmX)',
+        alt: 'Portrait of Aryan',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aryan (istmX) — Full-Stack Developer & AI Engineer',
+    title: 'Aryan | AI Engineer & Full-Stack Developer',
     description:
-      "I'm Aryan, a full-stack developer and AI engineer working on AI-powered applications, developer tools, and thoughtful software experiences.",
+      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
     images: [ARYAN_IMAGE],
   },
   robots: {

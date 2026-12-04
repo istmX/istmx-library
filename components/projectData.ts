@@ -242,8 +242,8 @@ const res = await ai.execute({ system: "Be concise.", prompt });
     metadata: 'JavaScript · NPM',
     technologies: ['JavaScript', 'NPM'],
     links: [
-      { label: 'Visit ISTMX Skills', href: 'https://istmx.dpdns.org/' },
-      { label: 'Read the docs', href: 'https://istmx.dpdns.org/docs' },
+      { label: 'Visit ISTMX Skills', href: 'https://skills.istmx.xyz/' },
+      { label: 'Read the docs', href: 'https://skills.istmx.xyz/docs' },
       { label: 'View source on GitHub', href: 'https://github.com/istmX/skills' },
       {
         label: 'View npm package',

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import NotFoundCat from '@/components/NotFoundCat'
-import PremiumLink from '@/components/PremiumLink'
+import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'Lost? | Aryan',
@@ -103,7 +103,12 @@ export default function NotFound() {
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
-          <PremiumLink href="/">Take me home</PremiumLink>
+          <Button
+            href="/"
+            className="border-accent bg-accent hover:border-accent/90 hover:bg-accent/90 focus-visible:ring-accent/45 text-white hover:drop-shadow-[0_7px_12px_rgba(48,115,240,0.24)] active:drop-shadow-[0_2px_5px_rgba(48,115,240,0.22)]"
+          >
+            Take me home
+          </Button>
         </div>
 
         <nav

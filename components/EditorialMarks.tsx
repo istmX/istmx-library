@@ -137,6 +137,81 @@ export function MarginArrow({ variant }: { variant: number }) {
   }
 }
 
+function MarginUpArrow({ variant }: { variant: number }) {
+  switch (variant % 3) {
+    case 0:
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 26"
+          fill="none"
+          className="text-accent/75 h-5 w-4 shrink-0 overflow-visible lg:hidden"
+        >
+          <path
+            d="M12 24C14 16 12 9 8 3"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <path
+            d="M4 8L8 2.5L13 7"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    case 1:
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 22 26"
+          fill="none"
+          className="text-accent/75 h-5 w-4 shrink-0 overflow-visible lg:hidden"
+        >
+          <path
+            d="M14 24c-5-4-6-10-1-12 4-1 4 4-1 3-4-1-3-7-1-12"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <path
+            d="M7 7l4-4.5L15 7.5"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    default:
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 26"
+          fill="none"
+          className="text-accent/75 h-5 w-4 shrink-0 overflow-visible lg:hidden"
+        >
+          <path
+            d="M8 24C6 16 8 9 11 3"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeDasharray="3 3"
+          />
+          <path
+            d="M6.5 7.5L11.5 2.5L15.5 8"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+  }
+}
+
 export function MarginNote({
   note,
   variant,
@@ -149,7 +224,10 @@ export function MarginNote({
       aria-label="Margin note"
       className="text-muted/90 mt-3 flex items-center gap-2 lg:absolute lg:top-0.5 lg:left-[calc(100%+12px)] lg:mt-0 lg:w-44 lg:flex-col lg:items-start lg:gap-1"
     >
-      <MarginArrow variant={variant} />
+      <MarginUpArrow variant={variant} />
+      <div className="hidden lg:block">
+        <MarginArrow variant={variant} />
+      </div>
       <span className="font-secondary text-xs leading-snug italic">
         {note}
       </span>

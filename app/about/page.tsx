@@ -342,12 +342,12 @@ export default function AboutPage() {
                   >
                     istmX UI
                   </Link>
-                  , my component library. I work alone, mostly in GitHub
-                  Codespaces on a 32-bit Windows laptop, and I like it that way.
+                  , my component library. I build everything solo from scratch,
+                  keeping every line simple, fast, and easy to own.
                 </p>
                 <div className="hidden xl:block">
                   <MarginNote
-                    note="old laptop, fast cloud."
+                    note="solo built, zero bloat."
                     variant={3}
                   />
                 </div>

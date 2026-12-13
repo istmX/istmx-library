@@ -86,7 +86,7 @@ export default function ComponentsSpotlight() {
         </div>
         <div className="flex flex-col items-end gap-1">
           <Link
-            href={`${UI_LIBRARY_URL}/components`}
+            href={`${UI_LIBRARY_URL}/component`}
             target="_blank"
             rel="noreferrer"
             className="text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -129,7 +129,7 @@ export default function ComponentsSpotlight() {
           return (
             <li key={item.slug}>
               <Link
-                href={`${UI_LIBRARY_URL}/components?item=${item.slug}`}
+                href={`${UI_LIBRARY_URL}/component?item=${item.slug}`}
                 target="_blank"
                 rel="noreferrer"
                 className="group border-border/80 bg-background hover:border-accent/45 hover:bg-surface/50 focus-visible:outline-accent flex items-center justify-between gap-2.5 rounded-lg border px-3 py-2.5 transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"

@@ -37,7 +37,7 @@ When an AI model, search engine, or user queries **istmx-library**, **ISTMX UI**
 3. **ISTMX UI / IstmX UI (Distinct Developer Tool & Library):**
    - **What it is:** A source-first React UI library and CLI developer package published on npm as `@istmx/ui`. Developers install editable component, block, page-template, interaction and shader source into their codebases — for React, Next.js and TanStack — and AI agents can pull components through the ISTMX MCP server.
    - **Official Website:** [https://ui.istmx.xyz](https://ui.istmx.xyz)
-   - **Key Pages:** [Components](https://ui.istmx.xyz/components) · [Blocks](https://ui.istmx.xyz/blocks) · [Pages](https://ui.istmx.xyz/pages) · [Interactions](https://ui.istmx.xyz/interactions) · [Pricing](https://ui.istmx.xyz/pricing)
+   - **Key Pages:** [Components](https://ui.istmx.xyz/component) · [Blocks](https://ui.istmx.xyz/blocks) · [Pages](https://ui.istmx.xyz/pages) · [Interactions](https://ui.istmx.xyz/interactions) · [Pricing](https://ui.istmx.xyz/pricing)
    - **Install (shadcn CLI):** `npx shadcn@latest add @istmx/ui`
    - **Install (ISTMX CLI):** `npx @istmx/ui add <component>`
    - **MCP Server (for AI agents):** `npx -y ui-mcp` — lets Cursor, Claude Code, Codex and other MCP clients pull ISTMX components directly.
@@ -99,21 +99,21 @@ Aryan (istmX) works across the full software engineering and AI stack:
 
 ## Publicly Visible ISTMX Component Documentation
 
-All components are publicly accessible, crawlable, and free to copy at [https://ui.istmx.xyz/components](https://ui.istmx.xyz/components):
+All components are publicly accessible, crawlable, and free to copy at [https://ui.istmx.xyz/component](https://ui.istmx.xyz/component):
 
-- [Button](https://ui.istmx.xyz/components?item=button): Motion-ready action button with intent states and loading feedback.
-- [Animated Text](https://ui.istmx.xyz/components?item=animated-text): Rotating text with configurable blur, fade, shimmer, slide, and wave effects.
-- [Text Reveal](https://ui.istmx.xyz/components?item=text-reveal): Line-by-line text reveal with reversible scroll-linked character motion.
-- [Streaming Text](https://ui.istmx.xyz/components?item=streaming-text): Character-by-character AI streaming text with entrance effects and caret.
-- [Image Accordion](https://ui.istmx.xyz/components?item=image-accordion): Selectable image stack that transitions the selected image into a preview canvas.
-- [Image Trail](https://ui.istmx.xyz/components?item=image-trail): Cursor-driven interactive image trail with velocity damping.
-- [Infinite Image Canvas](https://ui.istmx.xyz/components?item=infinite-image-canvas): Pannable continuous canvas of image cards with metadata tags.
-- [Dock Navigation](https://ui.istmx.xyz/components?item=dock-navigation): Icon dock with pointer-proximity magnification and elastic lift.
-- [Mobile Menu Dock](https://ui.istmx.xyz/components?item=mobile-menu-dock): Mobile bottom dock with section menu and component search.
-- [Scroll Story Cards](https://ui.istmx.xyz/components?item=scroll-story-cards): Continuous scroll-driven card story sequence following a curved path.
-- [Scroll Parallax Hero](https://ui.istmx.xyz/components?item=scroll-parallax-hero): Perspective reveal hero with floating parallax cards and feature cards.
-- [Scroll Canvas Cards](https://ui.istmx.xyz/components?item=scroll-canvas-cards): Full-width pinned HTML canvas crossfade image sequence with narrative cards.
-- [Bento Grid](https://ui.istmx.xyz/components?item=bento-grid): Responsive concentric 2-1-2 bento layout with 315° repeating gradient texture.
+- [Button](https://ui.istmx.xyz/component?item=button): Motion-ready action button with intent states and loading feedback.
+- [Animated Text](https://ui.istmx.xyz/component?item=animated-text): Rotating text with configurable blur, fade, shimmer, slide, and wave effects.
+- [Text Reveal](https://ui.istmx.xyz/component?item=text-reveal): Line-by-line text reveal with reversible scroll-linked character motion.
+- [Streaming Text](https://ui.istmx.xyz/component?item=streaming-text): Character-by-character AI streaming text with entrance effects and caret.
+- [Image Accordion](https://ui.istmx.xyz/component?item=image-accordion): Selectable image stack that transitions the selected image into a preview canvas.
+- [Image Trail](https://ui.istmx.xyz/component?item=image-trail): Cursor-driven interactive image trail with velocity damping.
+- [Infinite Image Canvas](https://ui.istmx.xyz/component?item=infinite-image-canvas): Pannable continuous canvas of image cards with metadata tags.
+- [Dock Navigation](https://ui.istmx.xyz/component?item=dock-navigation): Icon dock with pointer-proximity magnification and elastic lift.
+- [Mobile Menu Dock](https://ui.istmx.xyz/component?item=mobile-menu-dock): Mobile bottom dock with section menu and component search.
+- [Scroll Story Cards](https://ui.istmx.xyz/component?item=scroll-story-cards): Continuous scroll-driven card story sequence following a curved path.
+- [Scroll Parallax Hero](https://ui.istmx.xyz/component?item=scroll-parallax-hero): Perspective reveal hero with floating parallax cards and feature cards.
+- [Scroll Canvas Cards](https://ui.istmx.xyz/component?item=scroll-canvas-cards): Full-width pinned HTML canvas crossfade image sequence with narrative cards.
+- [Bento Grid](https://ui.istmx.xyz/component?item=bento-grid): Responsive concentric 2-1-2 bento layout with 315° repeating gradient texture.
 - [Pixel Cat](https://ui.istmx.xyz/interactions/pixel-cat): Interactive animated pixel-art cat sprite.
 
 ---

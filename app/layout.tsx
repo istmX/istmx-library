@@ -5,6 +5,7 @@ import {
   Geist_Mono,
   Newsreader,
 } from 'next/font/google'
+import ClickSound from '@/components/ClickSound'
 import ScrollToHome from '@/components/ScrollToHome'
 import PortfolioPreloader from '@/components/PortfolioPreloader'
 import ThemeInit from '@/components/ThemeInit'
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="bg-background text-foreground font-display flex min-h-full flex-col overflow-x-clip">
         <ThemeInit />
+        <ClickSound />
         <ScrollToHome />
         <PortfolioPreloader />
         {children}

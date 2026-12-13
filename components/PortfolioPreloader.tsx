@@ -1,10 +1,22 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import CatSprite from './CatSprite'
 
-const FULL_DURATION = 1200
+const GREETINGS = [
+  'नमस्ते',
+  'Hello',
+  'Hola',
+  'こんにちは',
+  'Bonjour',
+  '안녕하세요',
+] as const
+const GREETING_INTERVAL = 650
+const CAT_WALK_DURATION = 2.6
+const FULL_DURATION = GREETINGS.length * GREETING_INTERVAL + 200
+const EASE_OUT = [0.23, 1, 0.32, 1] as const
+
 const START_KEY = 'istmx-preloader-started-at'
 const FINISHED_KEY = 'istmx-preloader-finished'
 const listeners = new Set<() => void>()
@@ -27,7 +39,8 @@ function getVisibilitySnapshot() {
     if (!checkedReload) {
       checkedReload = true
       const navigation = performance.getEntriesByType('navigation')[0] as
-        PerformanceNavigationTiming | undefined
+        | PerformanceNavigationTiming
+        | undefined
       if (navigation?.type === 'reload') {
         sessionStorage.removeItem(START_KEY)
         sessionStorage.removeItem(FINISHED_KEY)
@@ -46,33 +59,62 @@ function getServerVisibilitySnapshot() {
   return true
 }
 
-function SittingCat({ reducedMotion }: { reducedMotion: boolean }) {
+function WalkingPreloaderCat({ reducedMotion }: { reducedMotion: boolean }) {
+  const [arrived, setArrived] = useState(false)
+
+  useEffect(() => {
+    if (reducedMotion) return
+    const timer = window.setTimeout(
+      () => setArrived(true),
+      CAT_WALK_DURATION * 1000,
+    )
+    return () => window.clearTimeout(timer)
+  }, [reducedMotion])
+
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      className="relative z-10 -mb-2 size-16 sm:-mb-3 sm:size-[4.5rem]"
-      initial={false}
-      animate={
-        reducedMotion ? undefined : { y: [0, -1, 0], rotate: [0, 0.35, 0] }
-      }
-      transition={
-        reducedMotion
-          ? undefined
-          : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
-      }
+      className="relative flex h-16 w-72 items-end justify-center overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)] sm:h-20 sm:w-96"
     >
-      <CatSprite anim="sit" animated={!reducedMotion} />
-    </motion.div>
+      <motion.div
+        className="size-14 sm:size-16"
+        initial={reducedMotion ? { x: 0 } : { x: -135 }}
+        animate={{ x: 0 }}
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : { duration: CAT_WALK_DURATION, ease: [0.22, 1, 0.36, 1] }
+        }
+      >
+        <CatSprite
+          anim={reducedMotion || arrived ? 'sit' : 'walk'}
+          animated={!reducedMotion}
+        />
+      </motion.div>
+    </div>
   )
 }
 
 export default function PortfolioPreloader() {
   const prefersReducedMotion = useReducedMotion()
+  const [greetingIndex, setGreetingIndex] = useState(0)
   const visible = useSyncExternalStore(
     subscribe,
     getVisibilitySnapshot,
     getServerVisibilitySnapshot,
   )
+
+  useEffect(() => {
+    if (!visible || prefersReducedMotion) return
+
+    const cycle = window.setInterval(() => {
+      setGreetingIndex((prev) =>
+        prev < GREETINGS.length - 1 ? prev + 1 : prev,
+      )
+    }, GREETING_INTERVAL)
+
+    return () => window.clearInterval(cycle)
+  }, [visible, prefersReducedMotion])
 
   useEffect(() => {
     if (!visible) return
@@ -130,78 +172,69 @@ export default function PortfolioPreloader() {
     notifyListeners()
   }
 
+  const currentGreeting = GREETINGS[greetingIndex]
+
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           role="status"
-          aria-label="wait a minute babe"
+          aria-label="Loading portfolio"
           id="portfolio-preloader"
           onClick={dismissNow}
           className="bg-background text-foreground fixed inset-0 z-[100] flex min-h-dvh cursor-pointer items-center justify-center"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -5 }}
+          exit={{
+            opacity: 0,
+            y: prefersReducedMotion ? 0 : -6,
+            scale: prefersReducedMotion ? 1 : 0.985,
+          }}
           transition={{
-            duration: prefersReducedMotion ? 0.2 : 0.28,
-            ease: 'easeOut',
+            duration: prefersReducedMotion ? 0.18 : 0.26,
+            ease: EASE_OUT,
           }}
         >
-          <div className="flex flex-col items-center px-5">
-            <SittingCat reducedMotion={Boolean(prefersReducedMotion)} />
-            <motion.p
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 4 }}
-              animate={
-                prefersReducedMotion
-                  ? { opacity: 1, y: 0 }
-                  : {
-                      opacity: [0, 1, 0.88, 1],
-                      y: [4, 0, -1, 0],
-                      scale: [0.97, 1, 1.012, 1],
-                    }
-              }
-              transition={{
-                duration: prefersReducedMotion ? 0.2 : 0.4,
-                delay: prefersReducedMotion ? 0 : 0.16,
-                ease: 'easeOut',
-              }}
-              className="font-display relative inline-block text-3xl font-semibold tracking-tight min-[400px]:text-4xl sm:text-5xl"
-            >
-              <span>wait a minute babe</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 12"
-                preserveAspectRatio="none"
-                fill="none"
-                className="text-accent/70 pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full overflow-visible"
-              >
-                <motion.path
-                  d="M2 7 Q 32 2, 62 7 T 122 6 T 182 7 T 218 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.1 : 1.05,
-                    ease: 'easeInOut',
+          <div className="flex flex-col items-center gap-2 px-5">
+            <div className="relative flex h-12 w-64 items-center justify-center overflow-hidden sm:h-14 sm:w-80">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.p
+                  key={currentGreeting}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 12, scale: 0.94, filter: 'blur(4px)' }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    filter: 'blur(0px)',
                   }}
-                />
-              </svg>
-            </motion.p>
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: -12,
+                          scale: 0.96,
+                          filter: 'blur(4px)',
+                        }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0.12 : 0.24,
+                    ease: EASE_OUT,
+                  }}
+                  className="font-display text-accent text-3xl font-semibold tracking-tight select-none sm:text-5xl"
+                >
+                  {currentGreeting}
+                </motion.p>
+              </AnimatePresence>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: prefersReducedMotion ? 0 : 0.25, duration: 0.3 }}
-              className="text-muted/80 mt-4 font-[family-name:var(--font-handwriting)] text-lg leading-none select-none"
-            >
-              waking up the pixels...
-            </motion.p>
-
-            <span className="text-muted/50 mt-6 font-mono text-[10px] tracking-[0.14em] uppercase select-none">
-              click or esc to skip
-            </span>
+            <WalkingPreloaderCat
+              reducedMotion={Boolean(prefersReducedMotion)}
+            />
           </div>
         </motion.div>
       )}

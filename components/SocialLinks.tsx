@@ -1,6 +1,10 @@
+'use client'
+
 import Link from 'next/link'
-import { IconArrowRight } from '@tabler/icons-react'
+import { IconArrowRight, IconDownload } from '@tabler/icons-react'
+import { Button, buttonSizes, buttonVariants } from '@/components/ui/button'
 import { LinkPreview } from '@/components/ui/link-preview'
+import { cn } from '@/lib/utils'
 import SocialProfileCard from './SocialProfileCard'
 
 const LINKS = [
@@ -20,8 +24,8 @@ const LINKS = [
   },
   {
     name: 'X',
-    href: 'https://x.com/Istm_x',
-    handle: '@Istm_x',
+    href: 'https://x.com/aryannXF',
+    handle: '@aryannXF',
     detail:
       'I share notes about building, AI engineering, and ideas in progress.',
     icon: (
@@ -78,57 +82,91 @@ export default function SocialLinks() {
       aria-label="Social links"
       className="border-border border-b pb-9"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
             Find me
           </h2>
-        <div className="flex items-center gap-2">
-          {LINKS.map((link) =>
-            link.name === 'GitHub' ? (
-              <LinkPreview
-                key={link.name}
-                url={link.href}
-                label={`Open ${link.name} profile`}
-                width={320}
-                height={200}
-                className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                {link.icon}
-              </LinkPreview>
-            ) : (
-              <SocialProfileCard
-                key={link.name}
-                name={link.name}
-                href={link.href}
-                handle={link.handle}
-                detail={link.detail}
-                className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                {link.icon}
-              </SocialProfileCard>
-            ),
-          )}
+          <div className="flex items-center gap-2">
+            <SocialProfileCard
+              name="Email"
+              href="mailto:xparyan68@gmail.com"
+              handle="xparyan68@gmail.com"
+              detail="Have a project or a question? Send me a note."
+              isEmail
+              className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <EmailIcon />
+            </SocialProfileCard>
 
-          <SocialProfileCard
-            name="Email"
-            href="mailto:xparyan68@gmail.com"
-            handle="xparyan68@gmail.com"
-            detail="Have a project or a question? Send me a note."
-            isEmail
-            className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
+            {LINKS.map((link) =>
+              link.name === 'GitHub' ? (
+                <LinkPreview
+                  key={link.name}
+                  url={link.href}
+                  label={`Open ${link.name} profile`}
+                  width={320}
+                  height={200}
+                  className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {link.icon}
+                </LinkPreview>
+              ) : (
+                <SocialProfileCard
+                  key={link.name}
+                  name={link.name}
+                  href={link.href}
+                  handle={link.handle}
+                  detail={link.detail}
+                  className="border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline-accent flex size-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {link.icon}
+                </SocialProfileCard>
+              ),
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="/Aryan-Resume.pdf"
+            download="Aryan-Resume.pdf"
+            className={cn(
+              'inline-flex items-center gap-1.5 font-medium transition-colors',
+              buttonVariants.outline,
+              buttonSizes.sm,
+              'border-border bg-surface/50 text-muted hover:border-accent/40 hover:bg-surface hover:text-accent h-9 px-3 font-mono text-xs',
+            )}
           >
-            <EmailIcon />
-          </SocialProfileCard>
+            <IconDownload size={13} stroke={1.8} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
+          <Button
+            variant="primary"
+            size="sm"
+            color="#3073f0"
+            onClick={() => {
+              window.location.href =
+                'mailto:xparyan68@gmail.com?subject=Freelance%20%2F%20Hiring%20Inquiry'
+            }}
+            className="h-9 gap-1.5 px-3.5 text-xs"
+          >
+            <span>Hire me</span>
+            <IconArrowRight size={13} stroke={1.9} aria-hidden="true" />
+          </Button>
         </div>
-        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <p className="text-muted">Available for freelance &amp; internships</p>
 
         <Link
           href="/about"
-          className="text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 rounded font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 rounded font-mono transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <span>More about me</span>
-          <IconArrowRight size={13} stroke={1.8} aria-hidden="true" />
+          <IconArrowRight size={12} stroke={1.8} aria-hidden="true" />
         </Link>
       </div>
     </section>

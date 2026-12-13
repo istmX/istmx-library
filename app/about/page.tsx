@@ -82,7 +82,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'X',
-    href: 'https://x.com/Istm_x',
+    href: 'https://x.com/aryannXF',
     icon: (
       <svg
         aria-hidden="true"

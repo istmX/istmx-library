@@ -1,9 +1,6 @@
 import { UI_LIBRARY_URL } from '@/components/site'
 
-/**
- * Maps a legacy istmX path to its new home on ui.istmx.xyz.
- * Index routes keep their path; unknown paths fall back to the root.
- */
+
 export function migratedUrl(pathname: string): string {
   if (pathname === '/library' || pathname.startsWith('/library/')) {
     return `${UI_LIBRARY_URL}${pathname}`

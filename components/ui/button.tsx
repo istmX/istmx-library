@@ -1,259 +1,178 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import type { HTMLMotionProps } from 'motion/react'
+import * as React from 'react'
+import { AnimatePresence, motion, type HTMLMotionProps } from 'motion/react'
 import { cn } from '@/lib/utils'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'soft'
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
-export type ButtonIntent = 'save' | 'share' | 'delete'
+const buttonVariants = {
+  primary:
+    'text-white border-[#1d4ed8] ' +
+    'bg-[linear-gradient(to_bottom,#3b82f6,#2563eb)] ' +
+    'hover:brightness-110 transition-[filter,opacity] ' +
+    'shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_2px_8px_rgba(37,99,235,0.32)] ' +
+    'dark:border-[#3b82f6]/80 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.38),inset_0_-1px_0_rgba(0,0,0,0.2),0_2px_10px_rgba(37,99,235,0.45)]',
 
-type SharedButtonProps = {
-  children?: ReactNode
-  className?: string
-  icon?: ReactNode
-  feedback?: {
-    label: string
-    icon?: ReactNode
-    duration?: number
-  }
-  intent?: ButtonIntent
+  secondary:
+    'text-foreground border-[var(--button-border)] ' +
+    'bg-[linear-gradient(to_bottom,var(--button-surface-top),var(--button-surface-bottom))] ' +
+    'shadow-[inset_0_0_0_1px_var(--effect-white-full)] ' +
+    'hover:bg-surface hover:border-[var(--button-border-hover)]',
+
+  outline:
+    'bg-transparent text-foreground border-[var(--button-border)] ' +
+    'hover:bg-muted hover:border-[var(--button-border-hover)]',
+
+  ghost:
+    'bg-transparent text-foreground border-transparent ' +
+    'hover:bg-muted',
+
+  destructive:
+    'text-white border-[color:color-mix(in_oklab,var(--status-error)_78%,black)] ' +
+    'bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--status-error)_86%,white),var(--status-error))] ' +
+    'shadow-[inset_0_0_0_1.5px_var(--effect-white-24),inset_0_3px_0_var(--effect-white-10)] ' +
+    'hover:brightness-105',
+
+  link:
+    'bg-transparent text-foreground border-transparent underline-offset-4 ' +
+    'hover:underline',
+} as const
+
+const buttonSizes = {
+  sm: 'h-8 px-3.5 text-xs rounded-lg border',
+  md: 'h-10 px-4 text-sm rounded-xl border',
+  lg: 'h-12 px-6 text-base rounded-xl border-2',
+  icon: 'h-10 w-10 rounded-xl border',
+} as const
+
+type ButtonVariant = keyof typeof buttonVariants
+type ButtonSize = keyof typeof buttonSizes
+
+type ButtonProps = Omit<HTMLMotionProps<'button'>, 'children'> & {
+  children?: React.ReactNode
+  color?: string
   variant?: ButtonVariant
   size?: ButtonSize
-  disabled?: boolean
+  width?: number | string | 'full'
+  loading?: boolean
+  loadingText?: React.ReactNode
+  feedback?: 'success' | 'error' | null
+  feedbackText?: React.ReactNode
+  loadingIcon?: React.ReactNode
+  successIcon?: React.ReactNode
+  errorIcon?: React.ReactNode
+  asChild?: boolean
 }
 
-type NativeButtonProps = SharedButtonProps &
-  Omit<HTMLMotionProps<'button'>, keyof SharedButtonProps> & {
-    href?: never
-  }
+const DefaultSpinner = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 animate-spin motion-reduce:animate-none">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
+    <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3" />
+  </svg>
+)
 
-type ButtonAnchorProps = SharedButtonProps &
-  Omit<HTMLMotionProps<'a'>, keyof SharedButtonProps | 'href'> & {
-    href: string
-  }
+const DefaultCheckIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+    <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
+  </svg>
+)
 
-export type ButtonProps = NativeButtonProps | ButtonAnchorProps
+const DefaultXIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+    <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" strokeLinecap="round" strokeWidth="2.5" />
+  </svg>
+)
 
-const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    '',
-  secondary:
-    'border border-border bg-surface text-foreground hover:border-foreground/25 hover:bg-surface/75',
-  outline:
-    'border border-border bg-transparent text-foreground hover:border-foreground/45 hover:bg-surface/70',
-  ghost:
-    'border border-transparent bg-transparent text-foreground hover:bg-surface/75',
-  soft:
-    'border border-transparent bg-surface text-foreground hover:border-border hover:bg-surface/80',
-}
-
-const INTENT_CLASSES: Record<ButtonIntent, string> = {
-  save: 'border-emerald-400 bg-emerald-400 text-emerald-950 hover:border-emerald-300 hover:bg-emerald-300 hover:drop-shadow-[0_7px_12px_rgba(16,185,129,0.2)] active:drop-shadow-[0_2px_5px_rgba(16,185,129,0.2)] focus-visible:ring-emerald-300/60',
-  share: 'border-sky-400 bg-sky-400 text-sky-950 hover:border-sky-300 hover:bg-sky-300 hover:drop-shadow-[0_7px_12px_rgba(14,165,233,0.2)] active:drop-shadow-[0_2px_5px_rgba(14,165,233,0.2)] focus-visible:ring-sky-300/60',
-  delete: 'border-rose-400 bg-rose-400 text-rose-950 hover:border-rose-300 hover:bg-rose-300 hover:drop-shadow-[0_7px_12px_rgba(244,63,94,0.2)] active:drop-shadow-[0_2px_5px_rgba(244,63,94,0.2)] focus-visible:ring-rose-300/60',
-}
-
-const INTENT_FEEDBACK_CLASSES: Record<ButtonIntent, string> = {
-  save: 'border-emerald-100 ring-2 ring-emerald-200/70 drop-shadow-[0_0_10px_rgba(16,185,129,0.28)]',
-  share: 'border-sky-100 ring-2 ring-sky-200/70 drop-shadow-[0_0_10px_rgba(56,189,248,0.28)]',
-  delete: 'border-rose-100 ring-2 ring-rose-200/70 drop-shadow-[0_0_10px_rgba(244,63,94,0.28)]',
-}
-
-const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'min-h-8 gap-1.5 rounded-md px-3 text-xs',
-  md: 'min-h-10 gap-2 rounded-lg px-4 text-sm',
-  lg: 'min-h-12 gap-2.5 rounded-xl px-5 text-sm',
-  icon: 'size-10 rounded-lg p-0',
-}
-
-const MOTION_TRANSITION = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 26,
-  mass: 0.55,
-}
-
-function buttonClassName(
-  variant: ButtonVariant,
-  size: ButtonSize,
-  className?: string,
-  intent: ButtonIntent = 'save',
-  feedbackActive = false,
-) {
-  return cn(
-    'group relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden font-medium whitespace-nowrap transition-[color,background-color,border-color,filter] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-foreground/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
-    variant === 'primary' ? INTENT_CLASSES[intent] : VARIANT_CLASSES[variant],
-    SIZE_CLASSES[size],
-    feedbackActive && INTENT_FEEDBACK_CLASSES[intent],
-    className,
-  )
-}
-
-export function Button(props: NativeButtonProps): ReactNode
-export function Button(props: ButtonAnchorProps): ReactNode
-export function Button(props: ButtonProps) {
-  const reduceMotion = useReducedMotion()
-  const [feedbackActive, setFeedbackActive] = useState(false)
-  const feedbackTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (feedbackTimeout.current) clearTimeout(feedbackTimeout.current)
-    },
-    [],
-  )
-
-  function showFeedback(duration = 1800) {
-    setFeedbackActive(true)
-    if (feedbackTimeout.current) clearTimeout(feedbackTimeout.current)
-    feedbackTimeout.current = setTimeout(() => setFeedbackActive(false), duration)
-  }
-
-  function completeAction(result: unknown, duration?: number) {
-    if (result && typeof (result as PromiseLike<unknown>).then === 'function') {
-      void Promise.resolve(result).then(
-        () => showFeedback(duration),
-        () => undefined,
-      )
-      return
-    }
-    showFeedback(duration)
-  }
-
-  const motionProps = {
-    whileHover: reduceMotion ? undefined : { y: -2, scale: 1.025 },
-    whileTap: reduceMotion ? undefined : { y: 0, scale: 0.955, filter: 'brightness(0.9)' },
-    transition: MOTION_TRANSITION,
-  }
-
-  if ('href' in props && typeof props.href === 'string') {
-    const {
-      href,
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      className,
+      style,
+      children,
+      color,
       variant = 'primary',
       size = 'md',
-      className,
-      children,
-      icon,
-      feedback,
-      intent = 'save',
+      width,
+      loading = false,
+      loadingText,
+      feedback = null,
+      feedbackText,
+      loadingIcon,
+      successIcon,
+      errorIcon,
+      type = 'button',
       disabled,
-      onClick,
-      ...anchorProps
-    } = props
+      ...props
+    },
+    ref,
+  ) => {
+    const resolvedWidth = width === 'full' ? '100%' : width
+    const isDisabled = disabled || loading
+    const status = loading ? 'loading' : feedback
+
+    const LoadingIcon = loadingIcon ?? <DefaultSpinner />
+    const SuccessIcon = successIcon ?? <DefaultCheckIcon />
+    const ErrorIcon = errorIcon ?? <DefaultXIcon />
 
     return (
-      <motion.a
-        {...anchorProps}
-        href={href}
-        aria-disabled={disabled || undefined}
-        tabIndex={disabled ? -1 : anchorProps.tabIndex}
-        onClick={(event) => {
-          if (disabled) {
-            event.preventDefault()
-            return
-          }
-          const result = onClick?.(event)
-          if (feedback) completeAction(result, feedback.duration)
-        }}
-        data-state={feedbackActive ? 'success' : 'idle'}
-        className={buttonClassName(variant, size, className, intent, feedbackActive && !!feedback)}
-        {...motionProps}
+      <motion.button
+        ref={ref}
+        type={type}
+        disabled={isDisabled}
+        aria-busy={loading || undefined}
+        whileHover={isDisabled ? undefined : { y: -1 }}
+        whileTap={isDisabled ? undefined : { y: 2, scale: 0.985 }}
+        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+        style={
+          {
+            ...(color ? { '--brand': color } : {}),
+            ...(resolvedWidth ? { width: resolvedWidth } : {}),
+            ...style,
+            ...(feedback === 'error'
+              ? {
+                  background: 'linear-gradient(to bottom, var(--status-error-soft), var(--status-error-soft-strong))',
+                  borderColor: 'var(--status-error-deep)',
+                  color: 'var(--status-error-strong)',
+                }
+              : {}),
+          } as React.CSSProperties
+        }
+        className={cn(
+          'inline-flex select-none items-center justify-center whitespace-nowrap font-medium tracking-tight cursor-pointer',
+          'outline-none transition-[background-color,border-color,filter] duration-150',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--brand)]',
+          'disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none',
+          buttonVariants[variant],
+          buttonSizes[size],
+          className,
+        )}
+        {...props}
       >
-        <span
-          aria-live={feedback ? 'polite' : undefined}
-          className="relative inline-flex items-center justify-center gap-2"
-        >
-          {icon || feedback ? (
-            <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={feedbackActive ? 'feedback-icon' : 'idle-icon'}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65, rotate: -12 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65, rotate: 12 }}
-              transition={{ duration: reduceMotion ? 0 : 0.18 }}
-              className="inline-flex"
-              aria-hidden="true"
-            >
-              {feedbackActive ? feedback?.icon ?? '✓' : icon}
-            </motion.span>
-            </AnimatePresence>
-          ) : null}
-          <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={feedbackActive ? 'feedback-label' : 'idle-label'}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
-            transition={{ duration: reduceMotion ? 0 : 0.18 }}
-          >
-            {feedbackActive && feedback ? feedback.label : children}
-          </motion.span>
-          </AnimatePresence>
-        </span>
-      </motion.a>
-    )
-  }
-
-  const {
-    variant = 'primary',
-    size = 'md',
-    className,
-    children,
-    icon,
-    feedback,
-    intent = 'save',
-    disabled,
-    type = 'button',
-    ...buttonProps
-  } = props
-
-  return (
-    <motion.button
-      {...buttonProps}
-      type={type}
-      disabled={disabled}
-      aria-live={feedback ? 'polite' : undefined}
-      data-state={feedbackActive ? 'success' : 'idle'}
-      onClick={(event) => {
-        const result = buttonProps.onClick?.(event)
-        if (!disabled && feedback) completeAction(result, feedback.duration)
-      }}
-      className={buttonClassName(variant, size, className, intent, feedbackActive && !!feedback)}
-      {...motionProps}
-    >
-      <span className="relative inline-flex items-center justify-center gap-2">
-        {icon || feedback ? (
-          <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={feedbackActive ? 'feedback-icon' : 'idle-icon'}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65, rotate: -12 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65, rotate: 12 }}
-            transition={{ duration: reduceMotion ? 0 : 0.18 }}
-            className="inline-flex"
-            aria-hidden="true"
-          >
-            {feedbackActive ? feedback?.icon ?? '✓' : icon}
-          </motion.span>
-          </AnimatePresence>
-        ) : null}
         <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={feedbackActive ? 'feedback-label' : 'idle-label'}
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
-          transition={{ duration: reduceMotion ? 0 : 0.18 }}
-        >
-          {feedbackActive && feedback ? feedback.label : children}
-        </motion.span>
+          {status && (
+            <motion.span
+              key={status}
+              role={feedback === 'error' ? 'alert' : 'status'}
+              aria-live="polite"
+              className="inline-flex items-center gap-2"
+              initial={{ opacity: 0, scale: 0.85, y: 3 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: -3 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+            >
+              {loading ? LoadingIcon : feedback === 'success' ? SuccessIcon : ErrorIcon}
+              {loading
+                ? (loadingText ?? children)
+                : (feedbackText ?? children)}
+            </motion.span>
+          )}
         </AnimatePresence>
-      </span>
-    </motion.button>
-  )
-}
+        {!status && children}
+      </motion.button>
+    )
+  },
+)
 
-export default Button
+Button.displayName = 'Button'
+
+export { Button, buttonVariants, buttonSizes }
+export type { ButtonProps, ButtonVariant, ButtonSize }

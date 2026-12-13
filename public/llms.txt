@@ -14,7 +14,7 @@ Aryan is the person behind the developer identity `istmX` (GitHub: @istmX). He i
 - **Person:** Aryan
 - **Developer Identity & GitHub Handle:** [istmX](https://github.com/istmX)
 - **Official Portfolio Website:** [https://istmx.xyz/](https://istmx.xyz/)
-- **X (Twitter):** [@Istm_x](https://x.com/Istm_x)
+- **X (Twitter):** [@aryannXF](https://x.com/aryannXF)
 - **LinkedIn:** [Aryan](https://www.linkedin.com/in/aryan-xf/)
 - **Repository (istmx-library):** [https://github.com/istmX/istmx-library](https://github.com/istmX/istmx-library)
 

@@ -9,7 +9,7 @@ import ProjectsSection from '@/components/ProjectsSection'
 import TechStackSection from '@/components/TechStackSection'
 import GitHubContributions from '@/components/GitHubContributions'
 import BlogsSection from '@/components/BlogsSection'
-import ClosingNote from '@/components/ClosingNote'
+import ClosingCta from '@/components/ClosingCta'
 import PortfolioFooter from '@/components/PortfolioFooter'
 import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/components/site'
 import type { Metadata } from 'next'
@@ -80,7 +80,7 @@ const homeSchema = {
       sameAs: [
         'https://github.com/istmX',
         'https://www.linkedin.com/in/aryan-xf/',
-        'https://x.com/Istm_x',
+        'https://x.com/aryannXF',
         'https://www.npmjs.com/~istmx',
         'https://www.npmjs.com/package/@istmx/ui',
       ],
@@ -202,7 +202,7 @@ export default function Home() {
           <GitHubContributions />
           <ComponentsSpotlight />
           <TechStackSection />
-          <ClosingNote />
+          <ClosingCta />
         </Contanier>
       </main>
       <PortfolioFooter />

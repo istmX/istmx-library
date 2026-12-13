@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import NotFoundCat from '@/components/NotFoundCat'
-import { Button } from '@/components/ui/button'
+import { buttonSizes, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Lost? | Aryan',
@@ -103,12 +104,16 @@ export default function NotFound() {
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
-          <Button
+          <Link
             href="/"
-            className="border-accent bg-accent hover:border-accent/90 hover:bg-accent/90 focus-visible:ring-accent/45 text-white hover:drop-shadow-[0_7px_12px_rgba(48,115,240,0.24)] active:drop-shadow-[0_2px_5px_rgba(48,115,240,0.22)]"
+            className={cn(
+              'inline-flex items-center justify-center font-medium tracking-tight',
+              buttonVariants.primary,
+              buttonSizes.md,
+            )}
           >
             Take me home
-          </Button>
+          </Link>
         </div>
 
         <nav

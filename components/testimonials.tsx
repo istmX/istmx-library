@@ -12,8 +12,8 @@ type Testimonial = {
 
 const TESTIMONIALS: Testimonial[] = []
 
-// Update this to your specific X post URL once published.
-const FEATURE_POST_URL = 'https://x.com/aryyanx0'
+const FEATURE_POST_URL =
+  'https://x.com/aryyanx0/status/2133163916952039428'
 
 const SPRING_TRANSITION = {
   type: 'spring',
@@ -98,8 +98,8 @@ export default function RedesignTestimonials() {
                     No testimonials yet
                   </p>
                   <p className="text-muted text-xs leading-relaxed sm:text-sm">
-                    Worked with me or used something from istmX? Share a quick
-                    note on X.
+                    Worked with me or used something from the ISTMX series?
+                    Share a quick note on X.
                   </p>
                 </div>
               </div>

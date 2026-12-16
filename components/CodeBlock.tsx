@@ -9,8 +9,6 @@ import {
   IconCopy,
   IconFileCode,
 } from '@tabler/icons-react'
-import DoubleBorderCard from './DoubleBorderCard'
-import PortfolioButton from './PortfolioButton'
 import { cn } from '@/lib/utils'
 import { TokenSpan, tokenizeCode } from '@/components/ui/code-highlighter'
 
@@ -61,9 +59,11 @@ export function CodeBlock({
   }
 
   return (
-    <DoubleBorderCard
-      className={cn('my-3 text-left', className)}
-      innerClassName="border-neutral-800/80 bg-[#09090b] text-[#f5f5f5]"
+    <div
+      className={cn(
+        'my-3 overflow-hidden rounded-xl border border-neutral-800/80 bg-[#09090b] text-left text-[#f5f5f5]',
+        className,
+      )}
     >
       {/* Header bar or top-right copy icon */}
       {label ? (
@@ -220,9 +220,9 @@ export function CodeBlock({
                 : 'absolute inset-x-0 bottom-3',
             )}
           >
-            <PortfolioButton
-              variant="editorial"
-              ariaExpanded={expanded}
+            <button
+              type="button"
+              aria-expanded={expanded}
               onClick={() => {
                 if (expanded) {
                   window.requestAnimationFrame(() => {
@@ -234,33 +234,32 @@ export function CodeBlock({
                 }
                 setExpanded((prev) => !prev)
               }}
-              icon={
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={expanded ? 'collapse' : 'expand'}
-                    initial={
-                      reduceMotion ? { opacity: 0 } : { opacity: 0, y: 2 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -2 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.14 }}
-                    className="inline-flex"
-                  >
-                    {expanded ? (
-                      <IconChevronUp size={13} stroke={1.8} />
-                    ) : (
-                      <IconChevronDown size={13} stroke={1.8} />
-                    )}
-                  </motion.span>
-                </AnimatePresence>
-              }
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-700/80 bg-neutral-900/90 px-3 py-1.5 text-xs font-medium text-neutral-200 shadow-sm transition-colors hover:border-neutral-500 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
             >
-              {expanded ? 'Collapse code' : 'Expand code'}
-            </PortfolioButton>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={expanded ? 'collapse' : 'expand'}
+                  initial={
+                    reduceMotion ? { opacity: 0 } : { opacity: 0, y: 2 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -2 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.14 }}
+                  className="inline-flex"
+                >
+                  {expanded ? (
+                    <IconChevronUp size={13} stroke={1.8} />
+                  ) : (
+                    <IconChevronDown size={13} stroke={1.8} />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+              <span>{expanded ? 'Collapse code' : 'Expand code'}</span>
+            </button>
           </motion.div>
         )}
       </motion.div>
-    </DoubleBorderCard>
+    </div>
   )
 }
 

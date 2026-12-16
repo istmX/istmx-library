@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
-import RedesignNavbar from '@/components/new componest/RedesignNavbar'
-import RedesignHero from '@/components/new componest/RedesignHero'
-import RedesignExperience from '@/components/new componest/RedesignExperience'
-import RedesignProjects from '@/components/new componest/RedesignProjects'
-import RedesignWriting from '@/components/new componest/RedesignWriting'
-import RedesignComponents from '@/components/new componest/RedesignComponents'
-import RedesignGitHub from '@/components/new componest/RedesignGitHub'
-import RedesignSponsors from '@/components/new componest/RedesignSponsors'
-import RedesignTestimonials from '@/components/new componest/RedesignTestimonials'
-import RedesignTech from '@/components/new componest/RedesignTech'
-import RedesignFooter from '@/components/new componest/RedesignFooter'
-import ProgressiveBlur from '@/components/new componest/ProgressiveBlur'
+import RedesignNavbar from '@/components/navbar'
+import RedesignHero from '@/components/hero'
+import RedesignExperience from '@/components/experience'
+import RedesignProjects from '@/components/projects'
+import RedesignWriting from '@/components/writing'
+import RedesignComponents from '@/components/components'
+import RedesignGitHub from '@/components/github'
+import RedesignSponsors from '@/components/sponsors'
+import RedesignTestimonials from '@/components/testimonials'
+import RedesignTech from '@/components/stack'
+import RedesignQuote from '@/components/quote'
+import RedesignFooter from '@/components/footer'
+import ProgressiveBlur from '@/components/progressive-blur'
 import PixelCat from '@/components/PixelCat'
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default function Home() {
         <RedesignSponsors />
         <RedesignTestimonials />
         <RedesignTech />
+        <RedesignQuote />
       </main>
 
       <RedesignFooter />

@@ -7,8 +7,10 @@ import {
   MarginNote,
   TitleScribbleUnderline,
 } from '@/components/EditorialMarks'
-import Navbar from '@/components/Navbar'
-import PortfolioFooter from '@/components/PortfolioFooter'
+import RedesignNavbar from '@/components/navbar'
+import RedesignFooter from '@/components/footer'
+import ProgressiveBlur from '@/components/progressive-blur'
+import PixelCat from '@/components/PixelCat'
 import ProjectToc from '@/components/ProjectToc'
 import { BLOG_POSTS, formatBlogDate, getBlogPost } from '../blogData'
 import { SITE_URL } from '@/components/site'
@@ -129,11 +131,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeArticleSchema }}
       />
-      <div className="mx-auto w-full max-w-[700px] px-5 sm:px-8">
-        <Navbar />
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <RedesignNavbar />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1040px] justify-center gap-12 px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+      <div className="mx-auto flex w-full max-w-5xl justify-center gap-12 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
         <aside className="hidden w-40 shrink-0 lg:block">
           <div className="sticky top-12">
             <Link
@@ -289,7 +291,11 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         </nav>
       )}
 
-      <PortfolioFooter />
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <RedesignFooter />
+      </div>
+      <ProgressiveBlur />
+      <PixelCat />
     </main>
   )
 }

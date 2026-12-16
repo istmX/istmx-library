@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { IconArrowRight } from '@tabler/icons-react'
 import { BLOG_POSTS, formatBlogDate } from '@/app/blogs/blogData'
-import { ScribbleBadge } from '@/components/new componest/RedesignProjects'
+import { ScribbleBadge } from '@/components/projects'
 
 export default function RedesignWriting() {
   const featured = BLOG_POSTS.filter((post) => post.featuredOnHome).slice(0, 5)

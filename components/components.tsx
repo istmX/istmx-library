@@ -1,10 +1,27 @@
-import { IconArrowRight, IconChevronRight } from '@tabler/icons-react'
-import { COMPONENT_ICONS } from '@/components/ComponentsSpotlight'
+import {
+  IconArrowRight,
+  IconCards,
+  IconCarouselHorizontal,
+  IconChevronRight,
+  IconFolder,
+  IconMessageChatbot,
+  IconPhotoCheck,
+  IconWaveSine,
+} from '@tabler/icons-react'
 import {
   COMPONENT_SEARCH_ITEMS,
   TOTAL_LIBRARY_COMPONENTS,
 } from '@/components/component-search-data'
 import { UI_LIBRARY_URL } from '@/components/site'
+
+const COMPONENT_ICONS = {
+  'ai-chat-input': IconMessageChatbot,
+  'image-disclosure': IconPhotoCheck,
+  'fan-deck': IconCards,
+  'coverflow-carousel': IconCarouselHorizontal,
+  'file-tree': IconFolder,
+  'luminous-wave-grid': IconWaveSine,
+} as const
 
 const HIGHLIGHT_SLUGS = new Set([
   'ai-chat-input',
@@ -107,7 +124,9 @@ export default function RedesignComponents() {
 
           <ul className="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2">
             {highlights.map((item) => {
-              const Icon = COMPONENT_ICONS[item.slug]
+              const Icon =
+                COMPONENT_ICONS[item.slug as keyof typeof COMPONENT_ICONS] ??
+                IconWaveSine
               const summary =
                 SHORT_DESCRIPTIONS[item.slug] ?? item.category.toLowerCase()
 

@@ -8,8 +8,10 @@ import {
   MarginNote,
   TitleScribbleUnderline,
 } from '@/components/EditorialMarks'
-import Navbar from '@/components/Navbar'
-import PortfolioFooter from '@/components/PortfolioFooter'
+import RedesignNavbar from '@/components/navbar'
+import RedesignFooter from '@/components/footer'
+import ProgressiveBlur from '@/components/progressive-blur'
+import PixelCat from '@/components/PixelCat'
 import ProjectToc from '@/components/ProjectToc'
 import { TechIcon } from '@/components/icons'
 import { getProject, PROJECTS } from '@/components/projectData'
@@ -78,11 +80,11 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="min-h-dvh overflow-x-clip">
-      <div className="mx-auto w-full max-w-[700px] px-5 sm:px-8">
-        <Navbar />
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <RedesignNavbar />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1040px] justify-center gap-12 px-5 pt-10 pb-24 sm:px-8 sm:pt-14">
+      <div className="mx-auto flex w-full max-w-5xl justify-center gap-12 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
         {/* Left sticky index */}
         <aside className="hidden w-40 shrink-0 lg:block">
           <div className="sticky top-12">
@@ -370,7 +372,11 @@ export default async function ProjectDetailPage({
         </nav>
       )}
 
-      <PortfolioFooter />
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <RedesignFooter />
+      </div>
+      <ProgressiveBlur />
+      <PixelCat />
     </main>
   )
 }

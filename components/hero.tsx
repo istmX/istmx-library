@@ -8,7 +8,7 @@ import { AnimatedText } from '@/components/ui/animated-text'
 import IndiaClock from '@/components/IndiaClock'
 import { TechIcon, type TechIconName } from '@/components/icons'
 import { ARYAN_IMAGE } from '@/components/site'
-import SocialDoodleRow from '@/components/new componest/SocialDoodleRow'
+import SocialDoodleRow from '@/components/social-doodle-row'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 

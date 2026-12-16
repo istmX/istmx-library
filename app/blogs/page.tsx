@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
-import RedesignNavbar from '@/components/new componest/RedesignNavbar'
+import RedesignNavbar from '@/components/navbar'
+import RedesignFooter from '@/components/footer'
+import ProgressiveBlur from '@/components/progressive-blur'
+import PixelCat from '@/components/PixelCat'
 import BlogPostCard from '@/components/BlogPostCard'
 import { BLOG_POSTS } from './blogData'
 import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
@@ -99,7 +102,10 @@ export default function BlogsPage() {
             })}
           </ul>
         </section>
+        <RedesignFooter />
       </div>
+      <ProgressiveBlur />
+      <PixelCat />
     </main>
   )
 }

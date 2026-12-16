@@ -1,3 +1,10 @@
+const HIGHLIGHT_STYLES = [
+  'bg-amber-400/20 decoration-amber-500/70 dark:bg-amber-400/15 dark:decoration-amber-400/70',
+  'bg-emerald-400/18 decoration-emerald-500/65 dark:bg-emerald-400/14 dark:decoration-emerald-400/65',
+  'bg-sky-400/18 decoration-sky-500/65 dark:bg-sky-400/14 dark:decoration-sky-400/65',
+  'bg-rose-400/16 decoration-rose-500/60 dark:bg-rose-400/14 dark:decoration-rose-400/65',
+] as const
+
 export function HighlightedParagraph({
   text,
   phrases,
@@ -20,21 +27,25 @@ export function HighlightedParagraph({
 
   const regex = new RegExp(`(${escaped.join('|')})`, 'g')
   const parts = text.split(regex)
+  let matchIndex = 0
 
   return (
     <p className={className}>
-      {parts.map((part, i) =>
-        phrases.includes(part) ? (
-          <mark
-            key={`${part}-${i}`}
-            className="bg-accent/12 text-foreground relative inline rounded-sm px-1 py-0.5 font-medium underline decoration-accent/60 decoration-wavy underline-offset-4"
-          >
-            {part}
-          </mark>
-        ) : (
-          <span key={`${part}-${i}`}>{part}</span>
-        ),
-      )}
+      {parts.map((part, i) => {
+        if (phrases.includes(part)) {
+          const style = HIGHLIGHT_STYLES[matchIndex % HIGHLIGHT_STYLES.length]
+          matchIndex += 1
+          return (
+            <mark
+              key={`${part}-${i}`}
+              className={`${style} text-foreground relative inline rounded-sm px-1 py-0.5 font-medium underline decoration-wavy underline-offset-4`}
+            >
+              {part}
+            </mark>
+          )
+        }
+        return <span key={`${part}-${i}`}>{part}</span>
+      })}
     </p>
   )
 }

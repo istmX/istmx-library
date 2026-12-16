@@ -300,7 +300,7 @@ const res = await ai.execute({ system: "Be concise.", prompt });
     links: [
       { label: 'Visit ISTMX Skills', href: 'https://skills.istmx.xyz/' },
       { label: 'Read the docs', href: 'https://skills.istmx.xyz/docs' },
-      { label: 'View source on GitHub', href: 'https://github.com/istmX/skills' },
+      { label: 'View source on GitHub', href: 'https://github.com/aryynx/skills' },
       {
         label: 'View npm package',
         href: 'https://www.npmjs.com/package/@istmx/skills',
@@ -437,7 +437,7 @@ const res = await ai.execute({ system: "Be concise.", prompt });
     ],
     links: [
       { label: 'Open archived app', href: 'https://codecat-ten.vercel.app/' },
-      { label: 'View source on GitHub', href: 'https://github.com/istmX/codecat' },
+      { label: 'View source on GitHub', href: 'https://github.com/aryynx/codecat' },
     ],
     status: 'Closed',
     statusTone: 'closed',
@@ -496,7 +496,7 @@ const res = await ai.execute({ system: "Be concise.", prompt });
     ],
     links: [
       { label: 'Open archived app', href: 'https://noiseless-gold.vercel.app/' },
-      { label: 'View source on GitHub', href: 'https://github.com/istmX/Noiseless' },
+      { label: 'View source on GitHub', href: 'https://github.com/aryynx/Noiseless' },
     ],
     status: 'Closed',
     statusTone: 'closed',

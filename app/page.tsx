@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignHero from '@/components/hero'
 import RedesignExperience from '@/components/experience'
 import RedesignProjects from '@/components/projects'

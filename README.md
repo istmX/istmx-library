@@ -1,44 +1,47 @@
 # Aryan — Portfolio
 
-Personal portfolio of **Aryan**, an Indian full-stack developer and AI engineer.
+Personal portfolio of **Aryan**, an AI engineer and full-stack developer from India. It brings together my projects, writing, open-source work, and the tools I build.
 
-This repository is also a **free, open-source portfolio template**—anyone is welcome to fork, customize, and deploy it for their own personal site at zero cost.
+ISTMX is the name of a product series I build. It is not my personal username or identity.
 
 | Link | URL |
 | --- | --- |
-| Live portfolio | [istmx.xyz](https://istmx.xyz/) |
-| ISTMX Skills | [skills.istmx.xyz](https://skills.istmx.xyz/) |
+| Portfolio | [istmx.xyz](https://istmx.xyz/) |
+| GitHub | [github.com/aryynx](https://github.com/aryynx) |
+| X | [@aryyanx0](https://x.com/aryyanx0) |
+| Repository | [aryynx/portfolio-aryan](https://github.com/aryynx/portfolio-aryan) |
 | ISTMX UI | [ui.istmx.xyz](https://ui.istmx.xyz/) |
-| GitHub profile | [github.com/istmX](https://github.com/istmX) |
-| Repository | [github.com/istmX/istmx-library](https://github.com/istmX/istmx-library) |
+| ISTMX Skills | [skills.istmx.xyz](https://skills.istmx.xyz/) |
 
-## Free & Open Source Template
-
-You don't have to pay anything to use this portfolio. Feel free to clone it, swap in your own bio, projects, photos, and writing, and host it anywhere.
+## Run locally
 
 ```sh
-git clone https://github.com/istmX/istmx-library.git
-cd istmx-library
+git clone https://github.com/aryynx/portfolio-aryan.git
+cd portfolio-aryan
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to preview locally.
+Open [http://localhost:3000](http://localhost:3000) to preview the site.
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Portfolio home (intro, projects, tech stack, GitHub activity, writing) |
-| `/about` | Story, timeline, details, and hometown banner |
-| `/projects/[slug]` | Project case studies with table of contents and margin notes |
+| `/` | Portfolio, projects, writing, and open-source work |
+| `/about` | Background and experience |
+| `/projects` | Project index |
+| `/projects/[slug]` | Project details |
 | `/blogs` | Writing index |
 | `/blogs/[slug]` | Individual articles |
 
-## Tech Stack
+## Tech stack
 
-- [Next.js 16](https://nextjs.org/) (App Router) + [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Next.js 16](https://nextjs.org/) App Router, [React 19](https://react.dev/), and TypeScript
 - [Tailwind CSS 4](https://tailwindcss.com/)
 - [Motion](https://motion.dev/)
 - [Tabler Icons](https://tabler.io/icons)
-- Typography: `Bricolage Grotesque`, `Newsreader`, `Geist Mono`, and `Caveat`
+
+## GitHub About description
+
+Personal portfolio of Aryan, featuring AI and full-stack projects, open-source work, and writing.

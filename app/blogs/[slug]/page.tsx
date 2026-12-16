@@ -7,13 +7,13 @@ import {
   MarginNote,
   TitleScribbleUnderline,
 } from '@/components/EditorialMarks'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignFooter from '@/components/footer'
 import ProgressiveBlur from '@/components/progressive-blur'
 import PixelCat from '@/components/PixelCat'
 import ProjectToc from '@/components/ProjectToc'
 import { BLOG_POSTS, formatBlogDate, getBlogPost } from '../blogData'
-import { SITE_URL } from '@/components/site'
+import { ARYAN_IMAGE, SITE_URL, X_USERNAME } from '@/components/site'
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>
@@ -38,17 +38,19 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       url: `${SITE_URL}/blogs/${post.slug}`,
-      siteName: 'Aryan (istmX) — Portfolio',
+      siteName: 'Aryan — Portfolio',
       title: post.title,
       description: post.excerpt,
       locale: 'en_IN',
-      ...(post.image ? { images: [post.image] } : {}),
+      images: [post.image ?? ARYAN_IMAGE],
     },
     twitter: {
-      card: post.image ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
+      site: `@${X_USERNAME}`,
+      creator: `@${X_USERNAME}`,
       title: post.title,
       description: post.excerpt,
-      ...(post.image ? { images: [post.image] } : {}),
+      images: [post.image ?? ARYAN_IMAGE],
     },
   }
 }
@@ -185,7 +187,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                 href="/"
                 className="text-foreground hover:text-accent font-medium transition-colors"
               >
-                Aryan <span className="text-muted">(@istmX)</span>
+                Aryan <span className="text-muted">(@aryynx)</span>
               </Link>
               <span aria-hidden="true">·</span>
               <time dateTime={post.publishedAt} className="font-mono tabular-nums">

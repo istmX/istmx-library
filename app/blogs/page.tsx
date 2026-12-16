@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignFooter from '@/components/footer'
 import ProgressiveBlur from '@/components/progressive-blur'
 import PixelCat from '@/components/PixelCat'
 import BlogPostCard from '@/components/BlogPostCard'
 import { BLOG_POSTS } from './blogData'
-import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
+import { ARYAN_IMAGE, SITE_URL, X_USERNAME } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Writing & Technical Notes',
@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: `@${X_USERNAME}`,
+    creator: `@${X_USERNAME}`,
     title: 'Writing on AI and Software Engineering | Aryan',
     description:
       'Practical notes on AI agents, Python, FastAPI, backend systems, and product development.',

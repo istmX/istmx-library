@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { IconArrowLeft } from '@tabler/icons-react'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignFooter from '@/components/footer'
 import ProgressiveBlur from '@/components/progressive-blur'
 import SocialDoodleRow from '@/components/social-doodle-row'
@@ -14,7 +14,7 @@ import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
 export const metadata: Metadata = {
   title: { absolute: 'About | Aryan' },
   description:
-    'Aryan (istmX) — AI engineer and student from Rampur, Himachal Pradesh, studying AI & ML at CGC University in Mohali and building Ace AI, istmX Interfaces, and istmX UI.',
+    'I’m Aryan, an AI engineer and student from Rampur, Himachal Pradesh, studying AI & ML at CGC University and building products across AI and full-stack software.',
   alternates: { canonical: '/about' },
   openGraph: {
     type: 'profile',
@@ -24,8 +24,10 @@ export const metadata: Metadata = {
       'From the mountains of Rampur, Himachal Pradesh to building AI-powered applications, autonomous agents, and source-first developer tools.',
     images: [
       {
-        url: '/rampur.webp',
-        alt: 'Rampur, Himachal Pradesh, with mountains behind the town',
+        url: ARYAN_IMAGE,
+        width: 1024,
+        height: 1024,
+        alt: 'Portrait of Aryan',
       },
     ],
   },

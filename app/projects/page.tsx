@@ -6,7 +6,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from '@tabler/icons-react'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignFooter from '@/components/footer'
 import ProgressiveBlur from '@/components/progressive-blur'
 import PixelCat from '@/components/PixelCat'
@@ -14,7 +14,7 @@ import ProjectToc, { type TocItem } from '@/components/ProjectToc'
 import { ScribbleBadge } from '@/components/projects'
 import { TechIcon } from '@/components/icons'
 import { PROJECTS, type Project } from '@/components/projectData'
-import { SITE_URL } from '@/components/site'
+import { ARYAN_IMAGE, SITE_URL, X_USERNAME } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'Projects | Aryan',
@@ -27,6 +27,16 @@ export const metadata: Metadata = {
     title: 'Projects | Aryan',
     description:
       'AI-powered applications, autonomous multi-agent platforms, and source-first developer tools built by Aryan.',
+    images: [ARYAN_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: `@${X_USERNAME}`,
+    creator: `@${X_USERNAME}`,
+    title: 'Projects | Aryan',
+    description:
+      'AI-powered applications, autonomous multi-agent platforms, and source-first developer tools built by Aryan.',
+    images: [ARYAN_IMAGE],
   },
 }
 

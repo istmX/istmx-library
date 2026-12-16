@@ -8,14 +8,14 @@ import {
   MarginNote,
   TitleScribbleUnderline,
 } from '@/components/EditorialMarks'
-import RedesignNavbar from '@/components/navbar'
+import RedesignNavbar from '@/components/Navbar'
 import RedesignFooter from '@/components/footer'
 import ProgressiveBlur from '@/components/progressive-blur'
 import PixelCat from '@/components/PixelCat'
 import ProjectToc from '@/components/ProjectToc'
 import { TechIcon } from '@/components/icons'
 import { getProject, PROJECTS } from '@/components/projectData'
-import { SITE_URL } from '@/components/site'
+import { ARYAN_IMAGE, SITE_URL, X_USERNAME } from '@/components/site'
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }))
@@ -37,6 +37,15 @@ export async function generateMetadata({
       url: `${SITE_URL}/projects/${project.slug}`,
       title: `${project.name} — ${project.eyebrow}`,
       description: project.description,
+      images: [ARYAN_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: `@${X_USERNAME}`,
+      creator: `@${X_USERNAME}`,
+      title: `${project.name} — ${project.eyebrow}`,
+      description: project.description,
+      images: [ARYAN_IMAGE],
     },
   }
 }

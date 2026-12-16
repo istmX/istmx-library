@@ -1,213 +1,46 @@
-import Navbar from '@/components/Navbar'
-import Contanier from '@/components/Contanier'
-import IntroHero from '@/components/IntroHero'
-import ComponentsSpotlight from '@/components/ComponentsSpotlight'
-import SocialLinks from '@/components/SocialLinks'
-import ClickSparks from '@/components/ClickSparks'
-import PixelCat from '@/components/PixelCat'
-import ProjectsSection from '@/components/ProjectsSection'
-import TechStackSection from '@/components/TechStackSection'
-import GitHubContributions from '@/components/GitHubContributions'
-import BlogsSection from '@/components/BlogsSection'
-import ClosingCta from '@/components/ClosingCta'
-import PortfolioFooter from '@/components/PortfolioFooter'
-import { ARYAN_IMAGE, SITE_URL, UI_LIBRARY_URL } from '@/components/site'
 import type { Metadata } from 'next'
+import RedesignNavbar from '@/components/new componest/RedesignNavbar'
+import RedesignHero from '@/components/new componest/RedesignHero'
+import RedesignExperience from '@/components/new componest/RedesignExperience'
+import RedesignProjects from '@/components/new componest/RedesignProjects'
+import RedesignWriting from '@/components/new componest/RedesignWriting'
+import RedesignComponents from '@/components/new componest/RedesignComponents'
+import RedesignGitHub from '@/components/new componest/RedesignGitHub'
+import RedesignSponsors from '@/components/new componest/RedesignSponsors'
+import RedesignTestimonials from '@/components/new componest/RedesignTestimonials'
+import RedesignTech from '@/components/new componest/RedesignTech'
+import RedesignFooter from '@/components/new componest/RedesignFooter'
+import ProgressiveBlur from '@/components/new componest/ProgressiveBlur'
+import PixelCat from '@/components/PixelCat'
 
 export const metadata: Metadata = {
   title: 'Aryan | AI Engineer & Full-Stack Developer',
   description:
     'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
   alternates: { canonical: '/' },
-  openGraph: {
-    type: 'profile',
-    url: SITE_URL,
-    siteName: 'Aryan',
-    title: 'Aryan | AI Engineer & Full-Stack Developer',
-    description:
-      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
-    locale: 'en_IN',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Aryan | AI Engineer & Full-Stack Developer',
-    description:
-      'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
-  },
 }
-
-const personId = `${SITE_URL}/#aryan`
-const websiteId = `${SITE_URL}/#website`
-const istmxId = `${SITE_URL}/#istmx`
-const homeSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfilePage',
-      '@id': `${SITE_URL}/#profile`,
-      url: SITE_URL,
-      name: 'Aryan | AI Engineer & Full-Stack Developer',
-      description: 'Personal portfolio of Aryan, an Indian AI engineer.',
-      mainEntity: { '@id': personId },
-      isPartOf: { '@id': websiteId },
-    },
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: 'Aryan',
-      givenName: 'Aryan',
-      alternateName: ['istmX'],
-      disambiguatingDescription:
-        'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
-      identifier: {
-        '@type': 'PropertyValue',
-        name: 'Developer handle',
-        value: 'istmX',
-      },
-      url: SITE_URL,
-      image: ARYAN_IMAGE,
-      jobTitle: 'AI Engineer & Full-Stack Developer',
-      nationality: {
-        '@type': 'Country',
-        name: 'India',
-      },
-      homeLocation: {
-        '@type': 'Place',
-        name: 'India',
-      },
-      description:
-        'Aryan is an Indian AI engineer and full-stack developer building web apps, autonomous AI agents, and open-source developer tools.',
-      sameAs: [
-        'https://github.com/istmX',
-        'https://www.linkedin.com/in/aryan-xf/',
-        'https://x.com/aryannXF',
-        'https://www.npmjs.com/~istmx',
-        'https://www.npmjs.com/package/@istmx/ui',
-      ],
-      knowsAbout: [
-        'Artificial Intelligence',
-        'Autonomous AI Agents',
-        'Multi-Agent Systems',
-        'LangChain',
-        'LangGraph',
-        'RAG (Retrieval-Augmented Generation)',
-        'Vector Databases',
-        'Qdrant',
-        'Full-Stack Development',
-        'Frontend Engineering',
-        'Backend Engineering',
-        'Mobile App Development',
-        'Python',
-        'FastAPI',
-        'Pydantic',
-        'TypeScript',
-        'JavaScript',
-        'React',
-        'Next.js',
-        'React Native',
-        'Expo',
-        'Tailwind CSS',
-        'Motion',
-        'GSAP',
-        'Lenis',
-        'Node.js',
-        'Express',
-        'PostgreSQL',
-        'Neon',
-        'MongoDB',
-        'Prisma',
-        'SQLAlchemy',
-        'Docker',
-        'AWS',
-        'Vercel',
-        'Git',
-        'GitHub',
-      ],
-      creator: { '@id': istmxId },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: SITE_URL,
-      name: 'Aryan — istmX Portfolio',
-      alternateName: 'istmX Portfolio',
-      inLanguage: 'en',
-      about: { '@id': personId },
-      publisher: { '@id': personId },
-    },
-    {
-      '@type': 'CreativeWork',
-      '@id': istmxId,
-      name: 'ISTMX',
-      description:
-        'ISTMX is an open-source developer ecosystem created by Aryan (istmX). Its products include ISTMX Skills, the ISTMX UI component library at ui.istmx.xyz (components, blocks, pages, interactions, shaders and AI UI installable via the @istmx/ui CLI, shadcn CLI or the ISTMX MCP server), and the istmx-library portfolio.',
-      url: UI_LIBRARY_URL,
-      author: { '@id': personId },
-      creator: { '@id': personId },
-      isPartOf: { '@id': websiteId },
-      hasPart: [
-        {
-          '@type': 'SoftwareApplication',
-          name: 'ISTMX Skills',
-          description:
-            'Reusable skills and structured workflows for AI coding agents.',
-          applicationCategory: 'DeveloperApplication',
-          url: 'https://skills.istmx.xyz/',
-          codeRepository: 'https://github.com/istmX/skills',
-          author: { '@id': personId },
-          creator: { '@id': personId },
-        },
-        {
-          '@type': 'SoftwareApplication',
-          name: 'ISTMX UI',
-          description:
-            'A source-first UI library and CLI developer tool. Editable React components, blocks, page templates, interactions and shaders for Next.js, React and TanStack — installable via @istmx/ui, the shadcn CLI, or the ISTMX MCP server for AI agents.',
-          applicationCategory: 'DeveloperApplication',
-          url: 'https://www.npmjs.com/package/@istmx/ui',
-          codeRepository: 'https://github.com/istmX/istmx-library',
-          documentation: UI_LIBRARY_URL,
-          author: { '@id': personId },
-          creator: { '@id': personId },
-        },
-        {
-          '@type': 'CollectionPage',
-          name: 'IstmX UI (ui.istmx.xyz)',
-          description:
-            'The official web home of the ISTMX UI library: live interactive previews, documentation, installation instructions, and copyable source for all ISTMX components, blocks, page templates, interactions and shaders, maintained by Aryan (istmX).',
-          url: UI_LIBRARY_URL,
-          codeRepository: 'https://github.com/istmX/istmx-library',
-          author: { '@id': personId },
-          creator: { '@id': personId },
-        },
-      ],
-    },
-  ],
-}
-const safeHomeSchema = JSON.stringify(homeSchema).replace(/</g, '\\u003c')
 
 export default function Home() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeHomeSchema }}
-      />
-      <main id="top" className="min-h-dvh overflow-x-clip">
-        <Contanier>
-          <Navbar />
-          <IntroHero />
-          <SocialLinks />
-          <ProjectsSection />
-          <BlogsSection />
-          <GitHubContributions />
-          <ComponentsSpotlight />
-          <TechStackSection />
-          <ClosingCta />
-        </Contanier>
+    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-5 sm:px-8">
+      <RedesignNavbar />
+
+      <main className="flex-1">
+        <RedesignHero />
+        <RedesignExperience />
+        <RedesignProjects />
+        <RedesignWriting />
+        <RedesignComponents />
+        <RedesignGitHub />
+        <RedesignSponsors />
+        <RedesignTestimonials />
+        <RedesignTech />
       </main>
-      <PortfolioFooter />
-      <ClickSparks />
+
+      <RedesignFooter />
+
+      <ProgressiveBlur />
       <PixelCat />
-    </>
+    </div>
   )
 }

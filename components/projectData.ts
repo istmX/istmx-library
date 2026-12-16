@@ -32,6 +32,62 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'ace',
+    name: 'Ace AI',
+    eyebrow: 'Voice AI interviewing for candidates and recruiters',
+    description:
+      'Two-sided, resume-grounded AI interview platform. Runs parallel PDF and pgvector RAG, live WebRTC voice interviews over ElevenLabs and Groq Whisper, and LangGraph multi-provider fallback scored at 82/100.',
+    overview: [
+      'Ace AI 2.0 is a two-sided, resume-grounded AI interviewing platform built for both candidates (practice interviews, instant feedback, transcripts, and progress analytics) and recruiters (uploading role JDs, configuring interview rubrics, sharing invite links, and reviewing candidate evaluations).',
+      'Under the hood, it runs a parallel PDF ingestion and RAG pipeline (pdf-parse, RecursiveCharacterTextSplitter, and 768-dim pgvector cosine retrieval on Neon Postgres and Neon Object Storage) with role/JD-aware topic filtering and prompt-injection defense.',
+    ],
+    sections: [
+      {
+        id: 'voice-webrtc',
+        title: 'Live Voice & Streaming Pipeline',
+        highlightPhrases: [
+          'WebRTC',
+          'ElevenLabs TTS/Scribe',
+          'Groq Whisper',
+        ],
+        paragraphs: [
+          'Live voice interviews stream over WebRTC, ElevenLabs TTS/Scribe (English), and Groq Whisper (Romanized Hinglish) with VAD silence detection, incremental speech chunking, and filler/script normalization.',
+        ],
+      },
+      {
+        id: 'orchestration-evals',
+        title: 'LangGraph Orchestration & Evals',
+        highlightPhrases: [
+          'Groq → Mistral → Gemini',
+          '1025ms avg latency',
+          '82/100',
+        ],
+        paragraphs: [
+          'The AI orchestration layer uses LangChain (ChatPromptTemplate with 2-layer prefix prompt caching), LangGraph state workflows, GitHub/LeetCode developer context integration, and automatic Groq → Mistral → Gemini provider fallback with Redis cooldown circuit breakers, idempotent credit billing, and Upstash rate limiting.',
+          'Validated by a 10-case automated evaluation suite (pnpm eval, 1025ms avg latency, 85/100 target benchmark / 82/100 observed strong-hire report score).',
+        ],
+      },
+    ],
+    architecture: [
+      { label: 'Core', value: 'Next.js 16, TypeScript, LangChain, LangGraph' },
+      { label: 'Data', value: 'PostgreSQL (pgvector), Neon, Prisma, Upstash Redis' },
+      { label: 'Voice & Models', value: 'WebRTC, ElevenLabs, Groq, Mistral, Gemini' },
+    ],
+    metadata: '1025ms avg latency · 82/100 evals · WebRTC + ElevenLabs',
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'LangChain',
+      'LangGraph',
+      'PostgreSQL',
+      'Neon',
+      'Prisma',
+    ],
+    links: [],
+    status: 'New',
+    statusTone: 'live',
+  },
+  {
     slug: 'istmx-interfaces',
     name: 'istmX Interfaces',
     eyebrow: 'Source-first AI engineering ecosystem',
@@ -445,7 +501,7 @@ const res = await ai.execute({ system: "Be concise.", prompt });
     status: 'Closed',
     statusTone: 'closed',
     warning:
-      'Closed due to API & web-search costs. The source code remains available on GitHub.',
+      'Stopped due to AWS deployment & infrastructure costs. The source code remains available on GitHub.',
   },
 ]
 

@@ -5,6 +5,8 @@ import {
   Geist_Mono,
   Newsreader,
 } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import ClickSound from '@/components/ClickSound'
 import ScrollToHome from '@/components/ScrollToHome'
 import PortfolioPreloader from '@/components/PortfolioPreloader'
@@ -98,6 +100,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <ScrollToHome />
         <PortfolioPreloader />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

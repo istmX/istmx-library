@@ -16,7 +16,7 @@ import {
   type ReactNode,
 } from 'react'
 
-/* eslint-disable @next/next/no-img-element -- Microlink returns the screenshot URL at runtime. */
+
 
 type LinkPreviewProps = {
   children: ReactNode
@@ -48,6 +48,7 @@ export function LinkPreview({
   imageSrc = '',
 }: LinkPreviewProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [hasError, setHasError] = useState(false)
   const [position, setPosition] = useState<PreviewPosition>({
     left: 12,
     top: 12,
@@ -161,14 +162,24 @@ export function LinkPreview({
               fontSize: 0,
             }}
           >
-            <img
-              src={previewSrc}
-              width={position.width}
-              height={height}
-              alt={`${label} profile preview`}
-              className="rounded-lg object-cover"
-              style={{ width: position.width, height }}
-            />
+            {hasError ? (
+              <div
+                className="bg-surface/80 text-muted flex items-center justify-center rounded-lg text-xs font-medium"
+                style={{ width: position.width, height }}
+              >
+                No preview available
+              </div>
+            ) : (
+              <img
+                src={previewSrc}
+                width={position.width}
+                height={height}
+                alt={`${label} profile preview`}
+                onError={() => setHasError(true)}
+                className="rounded-lg object-cover"
+                style={{ width: position.width, height }}
+              />
+            )}
           </motion.a>
         )}
       </AnimatePresence>

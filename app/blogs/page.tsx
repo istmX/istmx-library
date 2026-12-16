@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import Contanier from '@/components/Contanier'
-import Navbar from '@/components/Navbar'
+import RedesignNavbar from '@/components/new componest/RedesignNavbar'
 import BlogPostCard from '@/components/BlogPostCard'
 import { BLOG_POSTS } from './blogData'
 import { ARYAN_IMAGE, SITE_URL } from '@/components/site'
@@ -60,8 +59,8 @@ export default function BlogsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeCollectionSchema }}
       />
-      <Contanier>
-        <Navbar />
+      <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-5 sm:px-8">
+        <RedesignNavbar />
         <section
           aria-labelledby="all-blogs-heading"
           className="pt-10 pb-16 sm:pt-14 sm:pb-20"
@@ -100,7 +99,7 @@ export default function BlogsPage() {
             })}
           </ul>
         </section>
-      </Contanier>
+      </div>
     </main>
   )
 }

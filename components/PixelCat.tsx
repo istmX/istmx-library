@@ -16,18 +16,17 @@ type Controls = { stop: () => void; pause: () => void; play: () => void }
 
 const MESSAGES = ['meow', 'meow!', 'purrr...', 'mrrp', ':3']
 const PAT_MESSAGES = [
-  'love you ♥',
-  'thanks for coming! ♥',
-  'glad you visited ♥',
-  'you are awesome ♥',
-  'stay awhile ♥',
-  'purrr ♥',
-  'mrrp ♥',
+  'you found the cat! ♥',
+  'purring at 60fps ♥',
+  'meowing in TypeScript ♥',
+  'shipping AI agents ♥',
+  'check out istmX UI ♥',
+  'powered by caffeine ♥',
+  'thanks for stopping by ♥',
+  'have a great day! ♥',
   '*happy purr* ♥',
-  'try ISTMX UI! ♥',
-  'ui.istmx.xyz ~ ♥',
-  ':3 ♥',
   '*headbonk* ♥',
+  ':3 ♥',
 ]
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min)
@@ -60,7 +59,10 @@ function PixelCat() {
     controls.current.forEach((c) => c.pause())
     setPose('sit')
     setPatKey((k) => k + 1)
-    setMessage(PAT_MESSAGES[Math.floor(Math.random() * PAT_MESSAGES.length)])
+    setMessage((prev) => {
+      const choices = PAT_MESSAGES.filter((m) => m !== prev)
+      return choices[Math.floor(Math.random() * choices.length)]
+    })
 
     patTimer.current = window.setTimeout(() => {
       dialogOpen.current = false
@@ -124,13 +126,14 @@ function PixelCat() {
 
     function bounds() {
       const s = size()
-      const pad = 8
+      const pad = 12
       const small = window.innerWidth < 640
+      const stripHeight = small ? 56 : 88
       return {
         minX: pad,
         maxX: Math.max(pad, window.innerWidth - s - pad),
-        // On small screens keep the cat to a lower strip of the viewport.
-        minY: small ? Math.max(pad, window.innerHeight - s - 56) : pad,
+        // Lock the cat to the bottom strip so she never blocks page content.
+        minY: Math.max(pad, window.innerHeight - s - stripHeight),
         maxY: Math.max(pad, window.innerHeight - s - pad),
       }
     }

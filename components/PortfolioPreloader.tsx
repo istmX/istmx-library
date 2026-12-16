@@ -11,8 +11,13 @@ const GREETINGS = [
   'こんにちは',
   'Bonjour',
   '안녕하세요',
+  'Ciao',
+  'Hallo',
+  'Olá',
+  '你好',
+  'مرحبا',
 ] as const
-const GREETING_INTERVAL = 650
+const GREETING_INTERVAL = 420
 const CAT_WALK_DURATION = 2.6
 const FULL_DURATION = GREETINGS.length * GREETING_INTERVAL + 200
 const EASE_OUT = [0.23, 1, 0.32, 1] as const

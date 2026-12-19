@@ -39,6 +39,7 @@ function PixelCat() {
   const [facing, setFacing] = useState<1 | -1>(1)
   const [message, setMessage] = useState<string | null>(null)
   const [patKey, setPatKey] = useState(0)
+  const [arenaVisible, setArenaVisible] = useState(false)
 
   const cursor = useRef<{ x: number; y: number } | null>(null)
   const root = useRef<HTMLDivElement>(null)
@@ -73,18 +74,43 @@ function PixelCat() {
     }, 2600)
   }
 
-  // Track the cursor passively (never intercepts events).
+  // Hide PixelCat when the footer stickman arena is visible on screen.
+  useEffect(() => {
+    const arena = document.querySelector('[data-stickman-arena]')
+    if (!arena) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setArenaVisible(Boolean(entry?.isIntersecting))
+      },
+      { rootMargin: '40px 0px', threshold: 0 },
+    )
+    observer.observe(arena)
+    return () => observer.disconnect()
+  }, [])
+
+  // Track the cursor passively and broadcast cat coordinates for DOM-aware elements.
   useEffect(() => {
     function onMove(event: PointerEvent) {
       if (event.pointerType === 'touch') return
       cursor.current = { x: event.clientX, y: event.clientY }
     }
+    const publishPos = () => {
+      const s = root.current?.offsetWidth ?? CAT_SIZE
+      const detail = { x: x.get() + s / 2, y: y.get() + s / 2 }
+      ;(window as Window & { __pixelCatPos?: { x: number; y: number } }).__pixelCatPos =
+        detail
+      window.dispatchEvent(new CustomEvent('pixelcat:move', { detail }))
+    }
+    const unsubX = x.on('change', publishPos)
+    const unsubY = y.on('change', publishPos)
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
+      unsubX()
+      unsubY()
       window.removeEventListener('pointermove', onMove)
       if (patTimer.current) window.clearTimeout(patTimer.current)
     }
-  }, [])
+  }, [x, y])
 
   useEffect(() => {
     let cancelled = false
@@ -129,12 +155,25 @@ function PixelCat() {
       const pad = 12
       const small = window.innerWidth < 640
       const stripHeight = small ? 56 : 88
+      let minY = Math.max(pad, window.innerHeight - s - stripHeight)
+      let maxY = Math.max(pad, window.innerHeight - s - pad)
+
+      // Keep the cat out of the footer stickman arena.
+      const arena = document.querySelector('[data-stickman-arena]')
+      if (arena) {
+        const rect = arena.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const ceilingY = Math.max(pad, rect.top - s - 8)
+          maxY = Math.min(maxY, ceilingY)
+          minY = Math.min(minY, maxY)
+        }
+      }
+
       return {
         minX: pad,
         maxX: Math.max(pad, window.innerWidth - s - pad),
-        // Lock the cat to the bottom strip so she never blocks page content.
-        minY: Math.max(pad, window.innerHeight - s - stripHeight),
-        maxY: Math.max(pad, window.innerHeight - s - pad),
+        minY,
+        maxY,
       }
     }
 
@@ -261,19 +300,23 @@ function PixelCat() {
   return (
     <motion.div
       ref={root}
+      aria-hidden={arenaVisible || undefined}
+      animate={{ opacity: arenaVisible ? 0 : 1 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
       className="pointer-events-none fixed top-0 left-0 z-[60] h-9 w-9 select-none sm:h-10 sm:w-10"
       style={{ x, y }}
     >
       <div className="h-full w-full" style={{ transform: `scaleX(${facing})` }}>
-        <CatSprite anim={pose} animated={!reduceMotion} />
+        <CatSprite anim={pose} animated={!reduceMotion && !arenaVisible} />
       </div>
 
       {/* Small hit area so the cat can be patted without making the whole page interactive. */}
       <button
         type="button"
         tabIndex={-1}
+        disabled={arenaVisible}
         aria-label="Pat the cat"
-        className="pointer-events-auto absolute -inset-1 cursor-pointer"
+        className={`absolute -inset-1 ${arenaVisible ? 'pointer-events-none' : 'pointer-events-auto cursor-pointer'}`}
         onClick={patCat}
       />
 

@@ -6,6 +6,7 @@ import { IconArrowUp, IconArrowUpRight, IconMail } from '@tabler/icons-react'
 import { Button, buttonSizes, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import SocialDoodleRow from '@/components/social-doodle-row'
+import StickmanFight from '@/components/stickman-fight'
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
 
@@ -158,7 +159,9 @@ export default function RedesignFooter() {
           </div>
         </div>
 
-        <div className="border-border/40 mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5 text-xs">
+        <StickmanFight />
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs">
           <p className="text-muted/80 font-mono text-[11px] tabular-nums">
             &copy; {new Date().getFullYear()} Aryan · India
           </p>

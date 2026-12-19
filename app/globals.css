@@ -209,3 +209,45 @@
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* Vertical testimonial marquee */
+@keyframes testimonial-marquee-up {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes testimonial-marquee-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+.testimonial-track-up {
+  animation: testimonial-marquee-up 34s linear infinite;
+}
+
+.testimonial-track-down {
+  animation: testimonial-marquee-down 38s linear infinite;
+}
+
+.testimonial-marquee:hover .testimonial-track-up,
+.testimonial-marquee:hover .testimonial-track-down,
+.testimonial-marquee:focus-within .testimonial-track-up,
+.testimonial-marquee:focus-within .testimonial-track-down {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-track-up,
+  .testimonial-track-down {
+    animation: none !important;
+    transform: none !important;
+  }
+}

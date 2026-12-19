@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import CatSprite from './CatSprite'
 
+
 const GREETINGS = [
   'नमस्ते',
   'Hello',
@@ -142,7 +143,7 @@ export default function PortfolioPreloader() {
       try {
         sessionStorage.setItem(FINISHED_KEY, '1')
       } catch {
-        // The in-memory fallback is enough until the page is unloaded.
+  
       }
       notifyListeners()
     }

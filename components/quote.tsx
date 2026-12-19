@@ -1,12 +1,23 @@
+import { IconHeartFilled } from '@tabler/icons-react'
+
 export default function RedesignQuote() {
   return (
     <section
-      aria-label="Personal quote"
+      aria-label="Note for a beloved"
       className="border-border/50 border-t py-10 sm:py-12"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-[160px_1fr] sm:gap-10 md:grid-cols-[180px_1fr]">
-        <div>
-          <p className="text-muted text-sm font-normal">Quote</p>
+        <div className="flex items-start sm:pt-1">
+          <span className="inline-flex items-center gap-1.5 select-none">
+            <span className="font-[family-name:var(--font-handwriting)] text-foreground/85 -rotate-2 text-lg leading-none sm:text-xl">
+              Dear Beloved
+            </span>
+            <IconHeartFilled
+              aria-hidden="true"
+              size={15}
+              className="shrink-0 text-[#8b1a1a] dark:text-[#a82020]"
+            />
+          </span>
         </div>
 
         <div className="relative">

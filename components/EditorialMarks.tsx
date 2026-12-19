@@ -1,4 +1,4 @@
-const HIGHLIGHT_STYLES = [
+﻿const HIGHLIGHT_STYLES = [
   'bg-amber-400/20 decoration-amber-500/70 dark:bg-amber-400/15 dark:decoration-amber-400/70',
   'bg-emerald-400/18 decoration-emerald-500/65 dark:bg-emerald-400/14 dark:decoration-emerald-400/65',
   'bg-sky-400/18 decoration-sky-500/65 dark:bg-sky-400/14 dark:decoration-sky-400/65',
